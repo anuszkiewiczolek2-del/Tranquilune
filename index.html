@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tranquilune — legowiska dla psów</title>
+<meta name="description" content="Tranquilune — ortopedyczne legowiska dla psów z pokrowcami do prania. Wysyłka do Polski, Francji i całej UE.">
+<meta name="theme-color" content="#f7f1ea">
+<meta property="og:title" content="Tranquilune — legowiska dla psów">
+<meta property="og:description" content="Spokojny sen Twojego psa zaczyna się tutaj.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M21 4a12 12 0 1 0 7 21A10 10 0 0 1 21 4z' fill='%23c48b91'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="zdjecia/hero-owczarek.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Tranquilune",
+  "url": "https://tranquilune.fr",
+  "email": "kontakt@tranquilune.fr",
+  "description": "Legowiska dla psów — wysyłka do Polski, Francji i całej UE.",
+  "areaServed": ["PL", "FR", "EU"]
+}
+</script>
+
+<style>
+@layer tokens, base, layout, components, utilities;
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    --ink:      #1c1718;
+    --ink-2:    #2d2627;
+    --cream:    #f7f1ea;
+    --paper:    #fffaf5;
+    --sand:     #ede2d4;
+    --sand-2:   #dccbb6;
+    --blush:    #ead0cb;
+    --rose:     #c48b91;
+    --rose-ink: #8c5960;
+
+    --muted: color-mix(in srgb, var(--ink) 66%, transparent);
+    --line:  color-mix(in srgb, var(--ink) 12%, transparent);
+
+    --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --sans:  Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --radius-s: 12px;
+    --radius-m: 20px;
+    --radius-l: 32px;
+    --shadow: 0 1px 2px #1c171810, 0 12px 32px -12px #1c171830;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+
+    --header-h: 76px;
+    --wrap: 1240px;
+    --gutter: clamp(18px, 4vw, 40px);
+    --section-y: clamp(72px, 10vw, 128px);
+  }
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 400 16.5px/1.65 var(--sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; line-height: 1.05; margin: 0 0 .5em; letter-spacing: -.01em; text-wrap: balance; }
+  h2 { font-size: clamp(34px, 4.6vw, 54px); }
+  h3 { font-size: 26px; }
+  p  { margin: 0 0 1em; max-width: 60ch; text-wrap: pretty; }
+  a  { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  ::selection { background: var(--blush); color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  }
+}
+
+@layer layout {
+  .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+  section { padding-block: var(--section-y); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font: 700 12.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase;
+    color: var(--rose-ink); margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1.5px; background: currentColor; }
+  .on-dark .eyebrow { color: var(--blush); }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(36px, 5vw, 56px); }
+  .sec-head p { margin: 0; color: var(--muted); }
+}
+
+@layer components {
+  .btn {
+    --bg: var(--ink); --fg: var(--cream); --bd: var(--ink);
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 30px; border-radius: 999px;
+    border: 1.5px solid var(--bd); background: var(--bg); color: var(--fg);
+    font: 700 15px/1 var(--sans); letter-spacing: .01em; text-decoration: none; cursor: pointer;
+    transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+  }
+  .btn:hover { --bg: var(--rose); --bd: var(--rose); --fg: var(--ink); }
+  .btn:active { transform: translateY(1px); }
+  .btn svg { width: 18px; height: 18px; transition: transform .25s var(--ease); }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn--ghost { --bg: transparent; --fg: var(--ink); }
+  .btn--ghost:hover { --bg: var(--ink); --bd: var(--ink); --fg: var(--cream); }
+  .btn--light { --bg: var(--cream); --fg: var(--ink); --bd: var(--cream); }
+  .btn--sm { min-height: 44px; padding: 0 20px; font-size: 14px; }
+
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--cream); padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; }
+  .skip:focus { top: 12px; }
+
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--cream) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, box-shadow .3s, background .3s;
+  }
+  .site-header.is-scrolled { border-color: var(--line); box-shadow: 0 8px 24px -18px #1c171860; background: color-mix(in srgb, var(--cream) 92%, transparent); }
+  .site-header .wrap { display: flex; align-items: center; gap: 28px; min-height: var(--header-h); }
+
+  .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font: 400 clamp(28px, 3vw, 36px)/1 var(--serif); letter-spacing: -.015em; }
+  .logo svg { width: 1.05em; height: 1.05em; flex: none; }
+  .logo svg path { fill: var(--rose); }
+
+  .nav { display: flex; gap: 6px; margin-left: auto; }
+  .nav a { position: relative; text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 14px; border-radius: 999px; color: var(--muted); transition: color .2s, background .2s; }
+  .nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .nav a[aria-current="true"] { color: var(--ink); }
+  .nav a[aria-current="true"]::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--rose); }
+
+  .lang { display: flex; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .lang button { min-width: 46px; min-height: 36px; border: 0; border-radius: 999px; background: none; font-weight: 700; font-size: 13px; letter-spacing: .04em; cursor: pointer; color: var(--muted); transition: background .2s, color .2s; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+
+  .burger { display: none; width: 46px; height: 46px; border: 0; border-radius: 50%; background: none; cursor: pointer; place-items: center; }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .3s var(--ease), opacity .2s; }
+  .burger span { position: relative; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+  .burger span::before { top: -7px; } .burger span::after { top: 7px; }
+  .burger[aria-expanded="true"] span { background: transparent; }
+  .burger[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] span::after  { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 900px) {
+    .burger { display: grid; }
+    .lang { margin-left: auto; }
+    .nav {
+      position: absolute; inset: var(--header-h) 0 auto 0;
+      flex-direction: column; gap: 0; padding: 8px var(--gutter) 24px;
+      background: var(--cream); border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+      opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s .25s;
+    }
+    .nav.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    .nav a { padding: 16px 4px; border-radius: 0; border-bottom: 1px solid var(--line); font-size: 17px; color: var(--ink); }
+    .nav a[aria-current="true"]::after { left: auto; right: 6px; top: 50%; margin-top: -2.5px; }
+  }
+
+  @media (max-width: 480px) {
+    .lang { padding: 3px; }
+    .lang button { min-width: 36px; min-height: 34px; font-size: 12px; letter-spacing: .02em; }
+
+    .site-header .wrap { gap: 8px; padding-inline: 14px; }
+    .logo { font-size: 23px; gap: 7px; }
+    .lang button { min-width: 31px; min-height: 32px; font-size: 11.5px; letter-spacing: 0; }
+    .burger { width: 40px; height: 40px; flex: none; }
+  }
+  @media (max-width: 380px) {
+    .logo { font-size: 20px; gap: 6px; }
+    .lang button { min-width: 27px; }
+  }
+
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    background: var(--blush);
+    min-height: min(calc(100svh - var(--header-h)), 860px);
+    display: grid; align-items: center;
+    padding-block: clamp(56px, 8vw, 110px);
+  }
+
+  .hero { --hero-dark: #5c4346; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0 0 0 auto; width: 70%; z-index: -2;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+      var(--blush) 0%,
+      #e8cec9 5%,
+      #e5c9c4 10%,
+      #e0c2bd 15%,
+      #d9b8b4 20%,
+      #d0ada9 25%,
+      #c5a09e 30%,
+      #b89292 35%,
+      #aa8485 40%,
+      #9c7779 45%,
+      #8e6b6d 50%,
+      #815f62 55%,
+      #755558 60%,
+      #6b4d50 65%,
+      #63484b 70%,
+      #5e4548 75%,
+      var(--hero-dark) 80%);
+  }
+
+  .hero__media { position: absolute; inset: 0 0 0 auto; width: 48%; z-index: -1; }
+  .hero__dog {
+    position: absolute; inset: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.08) 5%, rgba(0,0,0,.25) 11%, rgba(0,0,0,.55) 17%, rgba(0,0,0,.82) 23%, #000 29%, #000 74%, rgba(0,0,0,.82) 80%, rgba(0,0,0,.55) 86%, rgba(0,0,0,.25) 92%, rgba(0,0,0,.08) 96%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.08) 5%, rgba(0,0,0,.25) 11%, rgba(0,0,0,.55) 17%, rgba(0,0,0,.82) 23%, #000 29%, #000 74%, rgba(0,0,0,.82) 80%, rgba(0,0,0,.55) 86%, rgba(0,0,0,.25) 92%, rgba(0,0,0,.08) 96%, transparent 100%);
+  }
+  .hero__dog img {
+    display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%;
+    animation: hero-zoom 1.6s var(--ease) both;
+  }
+  @keyframes hero-zoom { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .hero__text { max-width: 640px; }
+  .hero__brand {
+    font-size: clamp(64px, 10.5vw, 150px);
+    line-height: .9; letter-spacing: -.035em; margin: 0 0 .18em;
+  }
+  .hero__brand em { font-style: italic; color: var(--rose-ink); }
+  .hero__lead { font: italic 400 clamp(22px, 2.4vw, 30px)/1.25 var(--serif); margin-bottom: 18px; max-width: 26ch; }
+  .hero__text > p:not(.hero__lead) { color: color-mix(in srgb, var(--ink) 75%, transparent); font-size: 17.5px; max-width: 46ch; }
+  .hero__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 0; padding: 0; list-style: none; }
+  .hero__chips li { font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; background: color-mix(in srgb, var(--paper) 60%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+
+  @media (max-width: 900px) {
+    .hero { min-height: 0; padding-top: 0; }
+    .hero::before { display: none; }
+    .hero__media {
+      position: relative; width: auto; height: clamp(360px, 95vw, 620px); margin-bottom: -40px;
+      background: linear-gradient(180deg,
+        var(--hero-dark) 0%, var(--hero-dark) 45%, #63484b 52%, #6b4d50 57%, #755558 62%,
+        #815f62 67%, #8e6b6d 72%, #9c7779 77%, #aa8485 81%, #b89292 85%, #c5a09e 88.5%,
+        #d0ada9 91.5%, #d9b8b4 94%, #e0c2bd 96.5%, #e5c9c4 98.5%, var(--blush) 100%);
+    }
+    .hero__dog {
+      -webkit-mask-image:
+        linear-gradient(90deg, transparent 0, rgba(0,0,0,.25) 10%, rgba(0,0,0,.7) 20%, #000 29%, #000 74%, rgba(0,0,0,.7) 83%, rgba(0,0,0,.25) 92%, transparent 100%),
+        linear-gradient(180deg, #000 55%, rgba(0,0,0,.75) 66%, rgba(0,0,0,.45) 77%, rgba(0,0,0,.18) 88%, transparent 98%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(90deg, transparent 0, rgba(0,0,0,.25) 10%, rgba(0,0,0,.7) 20%, #000 29%, #000 74%, rgba(0,0,0,.7) 83%, rgba(0,0,0,.25) 92%, transparent 100%),
+        linear-gradient(180deg, #000 55%, rgba(0,0,0,.75) 66%, rgba(0,0,0,.45) 77%, rgba(0,0,0,.18) 88%, transparent 98%);
+      mask-composite: intersect;
+    }
+    .hero__dog img { object-position: 50% 10%; }
+  }
+
+  .perks { background: var(--ink); color: var(--cream); padding-block: 30px; overflow: hidden; }
+  .marquee {
+    --gap: clamp(40px, 5vw, 72px);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee__track { display: flex; width: max-content; animation: marquee-right 55s linear infinite; }
+  .marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
+  .marquee__group { display: flex; align-items: center; gap: var(--gap); padding-right: var(--gap); }
+
+  @keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  .marquee .perk { flex: none; align-items: center; white-space: nowrap; }
+  .marquee .perk::before {
+    content: ""; order: -1; width: 6px; height: 6px; margin-right: calc(var(--gap) - 16px); border-radius: 50%;
+    background: var(--rose); opacity: .8;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { -webkit-mask-image: none; mask-image: none; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+    .marquee__track { animation: none; width: auto; }
+    .marquee__group { flex-wrap: wrap; justify-content: space-between; gap: 24px 36px; padding: 0; }
+    .marquee__group[aria-hidden] { display: none; }
+    .marquee__group > .perk:nth-child(n + 5) { display: none; }
+    .marquee .perk::before { display: none !important; }
+  }
+  .perk { display: flex; gap: 16px; align-items: flex-start; }
+  .perk__icon { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--blush) 16%, transparent); }
+  .perk__icon svg { width: 26px; height: 26px; }
+  .perk b { display: block; font-weight: 700; font-size: 15.5px; margin-bottom: 2px; }
+  .perk span { font-size: 14px; color: color-mix(in srgb, var(--cream) 70%, transparent); }
+
+  .cats {
+    display: flex; gap: 6px; width: fit-content; max-width: 100%; margin: 0 0 28px; padding: 6px;
+    border-radius: 999px; background: var(--sand); border: 1px solid var(--line);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .cats::-webkit-scrollbar { display: none; }
+  .cats button {
+    display: inline-flex; align-items: center; gap: 8px; flex: none;
+    min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; cursor: pointer;
+    background: none; color: var(--muted); font: 600 15px var(--sans);
+    transition: background .25s, color .25s;
+  }
+  .cats button:hover { color: var(--ink); background: color-mix(in srgb, var(--paper) 70%, transparent); }
+  .cats button[aria-selected="true"] { background: var(--ink); color: var(--cream); }
+  .cats small {
+    min-width: 22px; padding: 2px 7px; border-radius: 999px; font-size: 12px; font-weight: 700; text-align: center;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+  .cats button:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+  @media (max-width: 480px) { .cats { width: 100%; } .cats button { padding: 0 14px; font-size: 14px; } }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 24px; }
+  .card {
+    container-type: inline-size;
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--paper); border-radius: var(--radius-m);
+    border: 1px solid var(--line);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .card__ph { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--sand); overflow: hidden; }
+  .card__ph img { width: 100%; height: 100%; object-fit: cover; }
+  .card__ph svg { width: 80%; transition: transform .5s var(--ease); }
+  .card:hover .card__ph svg { transform: scale(1.04) translateY(-2px); }
+  .badge { position: absolute; top: 14px; left: 14px; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--cream); font-size: 12px; font-weight: 700; letter-spacing: .03em; }
+  .card__body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 22px 22px 24px; }
+  .card h3 { margin: 0; }
+  .card__desc { margin: 0; font-size: 15px; color: var(--muted); }
+  .card__sizes { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; padding: 0; list-style: none; }
+  .card__sizes li { min-width: 36px; text-align: center; padding: 3px 10px; border-radius: 8px; border: 1px solid var(--sand-2); font-size: 13px; font-weight: 600; }
+  .card__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+  .price { font: 400 28px/1 var(--serif); white-space: nowrap; }
+  .price small { font: 500 13px var(--sans); color: var(--muted); margin-right: 4px; }
+  @container (max-width: 250px) {
+    .card__foot { flex-direction: column; align-items: stretch; }
+  }
+  .note { margin-top: 22px; font-size: 13px; color: var(--muted); }
+
+  button.card__ph { width: 100%; padding: 0; border: 0; cursor: pointer; font: inherit; color: inherit; }
+  .card__ph .card__slide { position: absolute; inset: 0; object-fit: contain; padding: 14px 18px; opacity: 0; transform: scale(1.04); transition: opacity .9s var(--ease), transform 2.8s var(--ease); }
+  .card__ph .card__slide.is-on { opacity: 1; transform: none; }
+  .card:hover .card__ph .card__slide.is-on { transform: scale(1.03); }
+  .card__color b { transition: opacity .3s; }
+  .card__ph:focus-visible { outline-offset: -4px; }
+  .card h3 button { all: unset; cursor: pointer; }
+  .card h3 button:hover { color: var(--rose-ink); }
+  .card h3 button:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 4px; }
+  .card__color { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .card__color b { color: var(--ink); font-weight: 600; }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .sw {
+    width: 34px; height: 34px; border-radius: 50%; padding: 0; cursor: pointer;
+    background: var(--c); border: 3px solid var(--paper);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent);
+    transition: box-shadow .2s, transform .2s var(--ease);
+  }
+  .sw:hover { transform: scale(1.08); }
+  .sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+  .card .swatches { gap: 6px; margin-top: 4px; }
+  .card .sw { width: 26px; height: 26px; border-width: 2px; }
+
+  html:has(.pd[open]) { overflow: hidden; }
+  .pd {
+    width: min(1360px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px);
+    padding: 0; border: 0; border-radius: var(--radius-l); overflow: auto; overscroll-behavior: contain;
+    background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px -20px #1c171880;
+  }
+  .pd::backdrop { background: color-mix(in srgb, var(--ink) 62%, transparent); backdrop-filter: blur(4px); }
+  .pd[open] { animation: pd-in .45s var(--ease); }
+  @keyframes pd-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+  .pd__inner { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .pd__close {
+    position: sticky; top: 14px; float: right; z-index: 3; margin: 14px 14px -58px 0;
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer;
+    display: grid; place-items: center; background: var(--paper); transition: background .2s, transform .25s var(--ease);
+  }
+  .pd__close:hover { background: var(--blush); transform: rotate(90deg); }
+  .pd__close svg { width: 18px; height: 18px; }
+
+  .pd__gallery { background: var(--sand); padding: clamp(16px, 2.4vw, 28px); }
+  .pd__stick { position: sticky; top: clamp(16px, 2.4vw, 28px); display: grid; gap: 14px; }
+  @media (max-width: 860px) { .pd__stick { position: static; } }
+
+  .pd__main {
+    position: relative; display: block; width: 100%; aspect-ratio: 5 / 4; padding: 0; border: 0; cursor: zoom-in;
+    border-radius: var(--radius-m); overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 45%, var(--paper) 0%, var(--sand) 70%);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .pd__main img { width: 100%; height: 100%; object-fit: contain; transform: scale(calc(1.16 * var(--z, 1))); transition: transform .6s var(--ease); animation: pd-fade .4s var(--ease); }
+  .pd__main:hover img { transform: scale(calc(1.2 * var(--z, 1))); }
+  .pd__cap {
+    position: absolute; left: 16px; bottom: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 8px;
+    max-width: calc(100% - 90px); padding: 9px 16px; border-radius: 999px; text-align: left;
+    background: color-mix(in srgb, var(--paper) 92%, transparent); box-shadow: var(--shadow);
+    font: 600 14px/1.3 var(--sans); color: var(--ink); backdrop-filter: blur(6px);
+  }
+  .pd__cap::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
+  @keyframes pd-fade { from { opacity: .3; } }
+  .pd__main .badge { z-index: 1; }
+  .pd__zoom {
+    position: absolute; right: 14px; bottom: 14px; z-index: 1; width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--paper); color: var(--ink); box-shadow: var(--shadow);
+    transition: transform .25s var(--ease), background .2s;
+  }
+  .pd__main:hover .pd__zoom { transform: scale(1.08); background: var(--blush); }
+  .pd__zoom svg { width: 18px; height: 18px; }
+
+  .pd__thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .pd__thumbs button {
+    display: block; width: 100%; aspect-ratio: 5 / 4; padding: 0; border-radius: var(--radius-s); overflow: hidden; cursor: pointer;
+    border: 2px solid transparent; background: var(--paper);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
+    opacity: .72; transition: opacity .2s, border-color .2s, transform .25s var(--ease);
+  }
+  .pd__thumbs button:hover { opacity: 1; transform: translateY(-2px); }
+  .pd__thumbs button[aria-pressed="true"] { border-color: var(--ink); opacity: 1; }
+  .pd__thumbs img { width: 100%; height: 100%; object-fit: contain; padding: 6px; transform: scale(calc(1.08 * var(--z, 1))); }
+
+  .lb {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden;
+    background: radial-gradient(110% 80% at 50% 45%, var(--paper) 0%, var(--cream) 60%, var(--sand) 100%); color: var(--ink);
+  }
+  .lb::backdrop { background: color-mix(in srgb, var(--ink) 40%, transparent); }
+  .lb[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; animation: pd-fade .3s var(--ease); }
+  .lb__fig { position: relative; margin: 0; min-height: 0; display: grid; place-items: center; padding: 72px 96px 8px; cursor: zoom-out; }
+  .lb__fig { overflow: hidden; }
+  .lb__fig img { transform: scale(var(--z, 1)); max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; cursor: default; animation: pd-fade .35s var(--ease); user-select: none; -webkit-user-drag: none; }
+  .lb__btn {
+    position: absolute; z-index: 2; width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer;
+    display: grid; place-items: center; background: var(--paper); color: var(--ink); box-shadow: var(--shadow);
+    transition: background .2s, transform .25s var(--ease);
+  }
+  .lb__btn:hover { background: var(--blush); }
+  .lb__btn svg { width: 20px; height: 20px; }
+  .lb__close { top: 18px; right: 18px; }
+  .lb__close:hover { transform: rotate(90deg); }
+  .lb__prev { left: 24px; top: 50%; margin-top: -27px; }
+  .lb__next { right: 24px; top: 50%; margin-top: -27px; }
+  .lb__count { position: absolute; top: 30px; left: 28px; z-index: 2; font: 600 14px var(--sans); letter-spacing: .08em; color: var(--muted); }
+  .lb__count b { font: 400 22px var(--serif); color: var(--ink); letter-spacing: 0; margin-right: 4px; }
+  .lb__title { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); z-index: 2; margin: 0; font: 400 22px var(--serif); white-space: nowrap; max-width: 60vw; overflow: hidden; text-overflow: ellipsis; }
+  .lb__title em { color: var(--rose-ink); }
+  .lb__thumbs { display: flex; justify-content: center; gap: 10px; margin: 0; padding: 12px 20px 22px; list-style: none; overflow-x: auto; }
+  .lb__thumbs button {
+    flex: none; width: 78px; aspect-ratio: 5 / 4; padding: 0; border-radius: 10px; overflow: hidden; cursor: pointer;
+    border: 2px solid transparent; background: var(--paper); opacity: .6; transition: opacity .2s, border-color .2s;
+  }
+  .lb__thumbs button:hover { opacity: 1; }
+  .lb__thumbs button[aria-pressed="true"] { border-color: var(--ink); opacity: 1; }
+  .lb__thumbs img { width: 100%; height: 100%; object-fit: contain; padding: 3px; transform: scale(var(--z, 1)); }
+  .lb__cap { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2; margin: 0; padding: 10px 20px; border-radius: 999px; background: var(--paper); box-shadow: var(--shadow); font: 600 15px var(--sans); white-space: nowrap; max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis; }
+  .lb__cap[hidden] { display: none; }
+  @media (max-width: 700px) {
+    .lb__fig { padding: 70px 8px 4px; }
+    .lb__btn { width: 44px; height: 44px; }
+    .lb__prev, .lb__next { top: auto; bottom: 104px; margin-top: 0; }
+    .lb__prev { left: 12px; } .lb__next { right: 12px; }
+    .lb__close { top: 12px; right: 12px; }
+    .lb__count { top: 24px; left: 18px; }
+    .lb__title { display: none; }
+    .lb__thumbs { justify-content: flex-start; padding: 10px 12px 16px; }
+    .lb__thumbs button { width: 62px; }
+  }
+
+  .pd__info { padding: clamp(24px, 4vw, 48px); display: grid; gap: 22px; align-content: start; }
+  .pd__info .eyebrow { margin-bottom: 10px; }
+  .pd__info h2 { margin: 0; font-size: clamp(38px, 4.4vw, 54px); }
+  .pd__info h2 em { font-style: italic; color: var(--rose-ink); }
+  .pd__info h2.is-long { font-size: clamp(32px, 3.3vw, 42px); }
+  .pd__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+  .pd__price .price { font-size: 38px; }
+  .pd__ship { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #2f6b45; }
+  .pd__ship::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 18%, transparent); }
+  .pd__label { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .pd__label b { letter-spacing: 0; text-transform: none; font-size: 15px; color: var(--ink); margin-left: 6px; }
+
+  .sizepick { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .sizepick button {
+    width: 100%; min-height: 58px; display: grid; gap: 4px; justify-items: center; align-content: center; padding: 10px 3px; cursor: pointer;
+    border-radius: var(--radius-s); border: 1.5px solid var(--sand-2); background: var(--paper);
+    transition: background .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s var(--ease);
+  }
+  .sizepick button:hover { border-color: var(--ink); transform: translateY(-1px); }
+  .sizepick b { font: 700 14.5px/1.1 var(--sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sizepick small { font: 500 11.5px/1.2 var(--sans); color: var(--muted); text-align: center; letter-spacing: .02em; }
+  .sizepick button[aria-pressed="true"] { box-shadow: 0 8px 18px -10px #1c171880; }
+  .sizepick button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+  .sizepick button[aria-pressed="true"] small { color: color-mix(in srgb, var(--cream) 72%, transparent); }
+  .pd__dims { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+  .pd__dims b { color: var(--ink); }
+
+  .pd__buy { display: grid; gap: 12px; }
+  .pd__buy .btn { width: 100%; }
+  .pd__trust { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .pd__trust li { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); }
+
+  .pd__tabs { border-top: 1px solid var(--line); }
+  .pd__tabs details { border-bottom: 1px solid var(--line); }
+  .pd__tabs summary { position: relative; list-style: none; cursor: pointer; padding: 18px 40px 18px 0; font-weight: 700; font-size: 16px; }
+  .pd__tabs summary::-webkit-details-marker { display: none; }
+  .pd__tabs summary::after {
+    content: ""; position: absolute; right: 4px; top: 50%; width: 10px; height: 10px; margin-top: -7px;
+    border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); transition: transform .25s var(--ease);
+  }
+  .pd__tabs details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+  .pd__tabs .pd__body { padding: 0 0 20px; font-size: 15px; color: color-mix(in srgb, var(--ink) 82%, transparent); }
+  .pd__body p { margin: 0 0 12px; }
+  .pd__body p strong { color: var(--ink); }
+  .pd__feats { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .pd__feats li { position: relative; padding-left: 28px; }
+  .pd__feats li::before {
+    content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--blush) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%238c5960' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat;
+  }
+  .spec { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .spec th, .spec td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+  .spec th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .spec tr.is-sel td { background: color-mix(in srgb, var(--blush) 55%, transparent); font-weight: 700; }
+
+  @media (max-width: 860px) {
+    .pd { width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; }
+    .pd__inner { grid-template-columns: 1fr; }
+    .pd__thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  }
+  @media (max-width: 420px) {
+    .sizepick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .sizes { background: var(--sand); }
+  .sizes .wrap { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(36px, 6vw, 72px); align-items: start; }
+  .bars { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .bar { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .bar b { font: 400 20px/1.1 var(--serif); white-space: nowrap; transition: color .3s; }
+  .bar__track { border-radius: var(--radius-s); background: color-mix(in srgb, var(--paper) 70%, transparent); }
+  .bar__fill {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px;
+    width: var(--w); padding: 13px 16px; border-radius: var(--radius-s);
+    font-size: 14.5px; background: var(--ink); color: var(--cream);
+    transform-origin: left; transition: transform .8s var(--ease), box-shadow .3s, background .3s;
+  }
+  .bar__fill span:first-child { font-weight: 700; }
+  .bar:nth-child(2) .bar__fill { background: var(--ink-2); }
+  .bar:nth-child(3) .bar__fill { background: var(--rose); color: var(--ink); }
+  .bar:nth-child(4) .bar__fill { background: var(--blush); color: var(--ink); }
+  .bar:nth-child(5) .bar__fill { background: var(--sand-2); color: var(--ink); }
+  .js .bars:not(.is-in) .bar__fill { transform: scaleX(.15); }
+  .bar.is-match b { color: var(--rose-ink); }
+  .bar.is-match .bar__fill { box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--rose-ink); }
+
+  .calc { margin-top: 32px; padding: 24px; border-radius: var(--radius-m); background: var(--paper); border: 1px solid var(--line); display: grid; gap: 16px; }
+  .calc h3 { font-size: 22px; margin: 0; }
+  .calc__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .calc output { display: block; min-height: 1.6em; font-weight: 600; }
+  .calc output strong { font: 400 24px var(--serif); color: var(--rose-ink); }
+  .calc output small { display: block; margin-top: 4px; font-size: 14px; font-weight: 500; color: var(--muted); }
+  @media (max-width: 900px) { .sizes .wrap { grid-template-columns: 1fr; } }
+
+  @media (max-width: 560px) {
+    .bar { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; }
+    .bar b { font-size: 15px; }
+    .bar__fill { width: calc(46% + var(--w) * .54); padding: 11px 14px; font-size: 13.5px; }
+  }
+  @media (max-width: 480px) { .calc__row { grid-template-columns: 1fr; } }
+
+  .about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 88px); align-items: center; }
+  .about__media { position: relative; }
+  .about__media img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; border-radius: var(--radius-l); background: var(--blush); }
+  .about__stamp {
+    position: absolute; right: -18px; bottom: 36px; width: 132px; height: 132px; border-radius: 50%;
+    display: grid; place-items: center; text-align: center; padding: 18px;
+    background: var(--ink); color: var(--cream); font: italic 400 17px/1.15 var(--serif);
+    box-shadow: var(--shadow); rotate: -8deg;
+  }
+  .about__stamp svg { width: 26px; height: 26px; margin: 0 auto 4px; }
+  .about__stamp svg path { fill: var(--blush); }
+  .steps { display: grid; gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; counter-increment: step; }
+  .steps li::before { content: counter(step, decimal-leading-zero); font: 400 22px/1.3 var(--serif); color: var(--rose-ink); }
+  @media (max-width: 900px) { .about .wrap { grid-template-columns: 1fr; } .about__stamp { right: 12px; } }
+
+  .faq { background: var(--ink); color: var(--cream); }
+  .faq .wrap { max-width: 920px; }
+  .faq details { border-bottom: 1px solid color-mix(in srgb, var(--cream) 14%, transparent); }
+  .faq summary { position: relative; list-style: none; cursor: pointer; padding: 24px 56px 24px 0; font-size: 18.5px; font-weight: 600; transition: color .2s; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover { color: var(--blush); }
+  .faq summary::after {
+    content: ""; position: absolute; right: 4px; top: 50%; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--cream) 25%, transparent);
+    background:
+      linear-gradient(var(--blush), var(--blush)) center / 12px 1.5px no-repeat,
+      linear-gradient(var(--blush), var(--blush)) center / 1.5px 12px no-repeat;
+    transition: transform .3s var(--ease), background-color .3s;
+  }
+  .faq details[open] summary::after { transform: rotate(45deg); background-color: color-mix(in srgb, var(--cream) 8%, transparent); }
+  .faq details p { margin: 0; padding: 0 56px 24px 0; color: color-mix(in srgb, var(--cream) 72%, transparent); }
+
+  .contact .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 72px); align-items: start; }
+  .info { display: grid; gap: 20px; margin-top: 32px; }
+  .info div { padding-left: 18px; border-left: 2px solid var(--blush); }
+  .info dt { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .info dd { margin: 2px 0 0; font-size: 17px; }
+  .info a { text-decoration-color: var(--rose); text-underline-offset: 4px; }
+
+  .form { display: grid; gap: 4px; padding: clamp(24px, 4vw, 44px); border-radius: var(--radius-l); background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+  .field { display: grid; gap: 7px; align-content: start; }
+  .field label { font-size: 14px; font-weight: 700; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 14px 16px; border-radius: var(--radius-s);
+    border: 1.5px solid var(--sand-2); background: var(--cream); font-size: 16px;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  .field textarea { height: 140px; min-height: 140px; max-height: 360px; resize: vertical; overflow-y: auto; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--rose-ink); background: var(--paper); box-shadow: 0 0 0 4px color-mix(in srgb, var(--rose) 25%, transparent); }
+  .field [aria-invalid="true"] { border-color: #b3261e; }
+  .form .field { position: relative; padding-bottom: 22px; }
+  .form .btn { margin-top: 6px; }
+  .field .err { position: absolute; left: 0; right: 0; bottom: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #b3261e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form .btn { justify-self: start; }
+  .form .btn[aria-busy="true"] { opacity: .7; pointer-events: none; }
+  .ok { padding: 14px 18px; border-radius: var(--radius-s); background: var(--blush); font-weight: 600; }
+  .ok[hidden] { display: none; }
+  @media (max-width: 900px) { .contact .wrap { grid-template-columns: 1fr; } }
+  @media (max-width: 540px) { .row2 { grid-template-columns: 1fr; } .form .btn { justify-self: stretch; } }
+
+  .site-footer { background: var(--ink); color: var(--cream); padding: clamp(56px, 8vw, 88px) 0 28px; overflow: hidden; }
+  .site-footer .cols { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 36px; }
+  .site-footer h4 { font: 700 12.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--blush); margin-bottom: 14px; }
+  .site-footer .cols a { display: block; width: fit-content; padding: 4px 0; text-decoration: none; color: color-mix(in srgb, var(--cream) 75%, transparent); transition: color .2s; }
+  .site-footer .cols a:hover { color: var(--cream); }
+  .site-footer .logo svg path { fill: var(--blush); }
+  .site-footer .tagline { color: color-mix(in srgb, var(--cream) 65%, transparent); margin-top: 14px; max-width: 32ch; }
+  .wordmark {
+    font: 400 clamp(72px, 19vw, 280px)/.8 var(--serif); letter-spacing: -.045em; text-align: center;
+    margin: clamp(48px, 7vw, 80px) 0 18px; user-select: none;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--blush) 45%, transparent), transparent 92%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .copy { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--cream) 12%, transparent); font-size: 13.5px; color: color-mix(in srgb, var(--cream) 55%, transparent); }
+  @media (max-width: 800px) { .site-footer .cols { grid-template-columns: 1fr 1fr; } .site-footer .cols > :first-child { grid-column: 1 / -1; } }
+
+  @media (max-width: 600px) { .wordmark { font-size: 17vw; letter-spacing: -.04em; } }
+}
+
+@layer utilities {
+  .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Przejdź do treści</a>
+
+<header class="site-header" id="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Tranquilune — strona główna" data-i18n-attr="aria-label:logo_label">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 4a12 12 0 1 0 7 21A10 10 0 0 1 21 4z"/></svg>
+      Tranquilune
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Menu główne" data-i18n-attr="aria-label:nav_label">
+      <a href="#kolekcja" data-i18n="nav_collection">Kolekcja</a>
+      <a href="#rozmiary" data-i18n="nav_sizes">Rozmiary</a>
+      <a href="#o-nas"    data-i18n="nav_about">O nas</a>
+      <a href="#faq"      data-i18n="nav_faq">FAQ</a>
+      <a href="#kontakt"  data-i18n="nav_contact">Kontakt</a>
+    </nav>
+
+    <div class="lang" role="group" aria-label="Langue / Language / Sprache / Język">
+      <button type="button" data-lang="fr" aria-pressed="true"  lang="fr">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false" lang="de">DE</button>
+      <button type="button" data-lang="pl" aria-pressed="false" lang="pl">PL</button>
+    </div>
+
+    <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Otwórz menu" data-i18n-attr="aria-label:menu_open">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <div class="hero__dog"><img
+      src="zdjecia/hero-owczarek.webp"
+      width="1024" height="1536"
+      alt="Radosny owczarek belgijski w biegu na ciemnym tle" data-i18n-attr="alt:hero_alt"
+      fetchpriority="high" decoding="async"></div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero__text">
+      <div class="eyebrow" data-reveal data-i18n="hero_tag">Legowiska dla psów</div>
+      <h1 class="hero__brand" id="hero-title" data-reveal style="--i:1">Tranqui<em>lune</em></h1>
+      <p class="hero__lead" data-reveal style="--i:2" data-i18n="hero_title">Spokojny sen Twojego psa zaczyna się tutaj.</p>
+      <p data-reveal style="--i:3" data-i18n="hero_text">Miękkie, ortopedyczne legowiska z wymiennymi pokrowcami, które można prać w pralce. Zaprojektowane, by pasowały do Twojego wnętrza i do potrzeb Twojego pupila.</p>
+      <div class="hero__btns" data-reveal style="--i:4">
+        <a class="btn" href="#kolekcja"><span data-i18n="hero_cta">Zobacz kolekcję</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#rozmiary" data-i18n="hero_cta2">Dobierz rozmiar</a>
+      </div>
+      <ul class="hero__chips" data-reveal style="--i:5">
+        <li data-i18n="chip_1">Pianka memory</li>
+        <li data-i18n="chip_2">Pranie w 30 °C</li>
+        <li data-i18n="chip_3">Wysyłka PL · FR · UE</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="perks on-dark">
+  <div class="marquee" id="perks"></div>
+</div>
+
+<section id="kolekcja" aria-labelledby="col-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div data-reveal>
+        <div class="eyebrow" data-i18n="col_eyebrow">Kolekcja</div>
+        <h2 id="col-title" data-i18n="col_title">Nasza kolekcja</h2>
+        <p data-i18n="col_text">Każde legowisko szyjemy z myślą o wygodzie, trwałości i łatwym utrzymaniu czystości.</p>
+      </div>
+      <a class="btn btn--ghost" href="#kontakt" data-reveal data-i18n="col_ask">Zapytaj o model</a>
+    </div>
+    <div class="cats" id="cats" role="tablist" aria-label="Kategorie" data-i18n-attr="aria-label:cats_label">
+      <button type="button" role="tab" id="tab-beds"   data-cat="beds"   aria-controls="products" aria-selected="true"><span data-i18n="cat_beds">Legowiska</span><small data-count="beds"></small></button>
+      <button type="button" role="tab" id="tab-donuts" data-cat="donuts" aria-controls="products" aria-selected="false" tabindex="-1"><span data-i18n="cat_donuts">Oponki</span><small data-count="donuts"></small></button>
+      <button type="button" role="tab" id="tab-toys"   data-cat="toys"   aria-controls="products" aria-selected="false" tabindex="-1"><span data-i18n="cat_toys">Zabawki</span><small data-count="toys"></small></button>
+    </div>
+    <div class="grid" id="products" role="tabpanel" aria-labelledby="tab-beds"></div>
+  </div>
+</section>
+
+<section class="sizes" id="rozmiary" aria-labelledby="size-title">
+  <div class="wrap">
+    <div data-reveal>
+      <div class="eyebrow" data-i18n="size_eyebrow">Przewodnik</div>
+      <h2 id="size-title" data-i18n="size_title">Jak dobrać rozmiar?</h2>
+      <p data-i18n="size_text">Rozmiar kanapy to jej wymiary zewnętrzne — pies śpi jednak na leżysku (materacu), które jest ok. 20 cm mniejsze, bo resztę zajmują boki. Zmierz psa od nosa do nasady ogona, gdy śpi wyciągnięty, i dodaj 15 cm — tyle powinno mieć leżysko. Jeśli pies śpi zwinięty w kłębek, zwykle wystarczy rozmiar mniejszy. Wymiary leżyska w tabeli są orientacyjne — dokładny wymiar materaca podajemy na karcie produktu.</p>
+
+      <form class="calc" id="calc" novalidate>
+        <h3 data-i18n="calc_title">Kalkulator rozmiaru</h3>
+        <div class="calc__row">
+          <div class="field">
+            <label for="calc-len" data-i18n="calc_len">Długość psa (cm)</label>
+            <input id="calc-len" type="number" inputmode="numeric" min="15" max="150" step="1" placeholder="np. 60" data-i18n-attr="placeholder:calc_ph">
+          </div>
+          <div class="field">
+            <label for="calc-style" data-i18n="calc_style">Jak śpi?</label>
+            <select id="calc-style">
+              <option value="flat" data-i18n="calc_flat">Wyciągnięty</option>
+              <option value="curl" data-i18n="calc_curl">Zwinięty w kłębek</option>
+            </select>
+          </div>
+        </div>
+        <output id="calc-out" for="calc-len calc-style" aria-live="polite"></output>
+      </form>
+    </div>
+    <ul class="bars" id="bars" aria-label="Tabela rozmiarów" data-i18n-attr="aria-label:size_table"></ul>
+  </div>
+</section>
+
+<section class="about" id="o-nas" aria-labelledby="about-title">
+  <div class="wrap">
+    <figure class="about__media" data-reveal style="margin:0">
+      <img
+        src="zdjecia/o-nas-legowisko.webp"
+        width="2880" height="2160" loading="lazy" decoding="async"
+        alt="Owczarek belgijski malinois odpoczywający na różowym legowisku" data-i18n-attr="alt:about_alt">
+      <div class="about__stamp" aria-hidden="true">
+        <div>
+          <svg viewBox="0 0 32 32"><path d="M21 4a12 12 0 1 0 7 21A10 10 0 0 1 21 4z"/></svg>
+          <span data-i18n="about_stamp">tranquille + lune</span>
+        </div>
+      </div>
+    </figure>
+    <div data-reveal style="--i:1">
+      <div class="eyebrow" data-i18n="about_eyebrow">O nas</div>
+      <h2 id="about-title" data-i18n="about_title">Tranquilune — czyli spokojny księżyc</h2>
+      <p data-i18n="about_text">Wierzymy, że pies, który dobrze śpi, jest szczęśliwszy i zdrowszy. Dlatego tworzymy legowiska, które łączą wygodę z estetyką — tak, by z przyjemnością stały w salonie.</p>
+      <ol class="steps">
+        <li data-i18n="about_1">Wybieramy materiały przyjemne w dotyku i odporne na codzienne użytkowanie.</li>
+        <li data-i18n="about_2">Pokrowce zdejmuje się w kilka sekund i pierze w pralce.</li>
+        <li data-i18n="about_3">Wysyłamy do Polski, Francji i całej Unii Europejskiej.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="faq on-dark" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="faq_eyebrow">Pomoc</div>
+    <h2 id="faq-title" data-i18n="faq_title">Najczęstsze pytania</h2>
+    <div id="faqlist"></div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="ct-title">
+  <div class="wrap">
+    <div data-reveal>
+      <div class="eyebrow" data-i18n="ct_eyebrow">Kontakt</div>
+      <h2 id="ct-title" data-i18n="ct_title">Napisz do nas</h2>
+      <p data-i18n="ct_text">Masz pytanie o rozmiar, materiał lub zamówienie? Odpowiemy najszybciej, jak to możliwe.</p>
+
+      <dl class="info">
+        <div><dt>E-mail</dt><dd><a href="mailto:kontakt@tranquilune.fr">kontakt@tranquilune.fr</a></dd></div>
+        <div><dt data-i18n="ct_phone">Telefon</dt><dd>+33 ___ ___ ___</dd></div>
+        <div><dt data-i18n="ct_hours">Godziny</dt><dd data-i18n="ct_hours_v">Pon.–pt., 9:00–17:00</dd></div>
+      </dl>
+    </div>
+
+    <form class="form" id="form" novalidate data-reveal style="--i:1">
+      <div class="row2">
+        <div class="field">
+          <label for="f-name" data-i18n="f_name">Imię</label>
+          <input id="f-name" name="name" required autocomplete="name" aria-describedby="f-name-err">
+          <span class="err" id="f-name-err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="f-mail">E-mail</label>
+          <input id="f-mail" name="email" type="email" required autocomplete="email" aria-describedby="f-mail-err">
+          <span class="err" id="f-mail-err" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-topic" data-i18n="f_topic">Temat</label>
+        <select id="f-topic" name="topic">
+          <option value="product" data-i18n="f_t1">Pytanie o produkt</option>
+          <option value="size"    data-i18n="f_t2">Dobór rozmiaru</option>
+          <option value="order"   data-i18n="f_t3">Zamówienie</option>
+          <option value="other"   data-i18n="f_t4">Inne</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-msg" data-i18n="f_msg">Wiadomość</label>
+        <textarea id="f-msg" name="message" required minlength="10" aria-describedby="f-msg-err"></textarea>
+        <span class="err" id="f-msg-err" aria-live="polite"></span>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" data-i18n="f_send">Wyślij wiadomość</button>
+      <div class="ok" id="ok" role="status" hidden data-i18n="f_ok">Dziękujemy! Odpowiemy najszybciej, jak to możliwe.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<dialog class="pd" id="pd" aria-labelledby="pd-title"></dialog>
+
+<dialog class="lb" id="lb"></dialog>
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#top">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 4a12 12 0 1 0 7 21A10 10 0 0 1 21 4z"/></svg>
+          Tranquilune
+        </a>
+        <p class="tagline" data-i18n="ft_text">Legowiska dla psów, które dają spokojny sen.</p>
+      </div>
+      <nav aria-label="Sklep" data-i18n-attr="aria-label:ft_shop">
+        <h4 data-i18n="ft_shop">Sklep</h4>
+        <a href="#kolekcja" data-i18n="nav_collection">Kolekcja</a>
+        <a href="#rozmiary" data-i18n="nav_sizes">Rozmiary</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+      <nav aria-label="Informacje" data-i18n-attr="aria-label:ft_info">
+        <h4 data-i18n="ft_info">Informacje</h4>
+        <a href="#" data-i18n="ft_ship">Dostawa i zwroty</a>
+        <a href="#" data-i18n="ft_terms">Regulamin</a>
+        <a href="#" data-i18n="ft_privacy">Polityka prywatności</a>
+      </nav>
+      <div>
+        <h4 data-i18n="ft_follow">Obserwuj nas</h4>
+        <a href="#" rel="noopener">Instagram</a>
+        <a href="#" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Tranquilune</div>
+    <div class="copy">
+      <span>© <span id="year"></span> Tranquilune.fr — <span data-i18n="ft_rights">Wszelkie prawa zastrzeżone.</span></span>
+      <span data-i18n="ft_photos">Zdjęcia: Unsplash</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+const T = {
+  pl: {
+    view: "Zobacz", colors_label: "Dostępne kolory", color: "Kolor", pd_close: "Zamknij", pd_photo: "Zdjęcie {n}", pd_zoom: "Powiększ zdjęcie na cały ekran", pd_prev: "Poprzednie zdjęcie", pd_next: "Następne zdjęcie",
+    pd_size: "Rozmiar", pd_dims: "Wymiary zewnętrzne", pd_ship: "Wysyłka w ciągu 48 h", pd_order: "Zamów ten wariant", pd_ask: "Zapytaj o produkt",
+    pd_desc: "Opis", pd_feats: "Zalety", pd_specs: "Wymiary (szer. × dł. × wys.)", pd_trust: ["Pranie w 30 °C", "14 dni na zwrot", "Dla psa i kota"],
+    order_var: "{name}, kolor: {color}", pd_inner: "Materac (wymiary wewnętrzne)", pd_mattress: "materac",
+    cats_label: "Kategorie", cat_beds: "Legowiska", cat_donuts: "Oponki", cat_toys: "Zabawki",
+    pd_len: "Długość", pd_dims_round: "Wymiary (średnica × wys.)", pd_specs_round: "Wymiary (średnica × wys.)",
+    order_toy: "Dzień dobry, chciałbym/chciałabym zamówić zabawkę „{name}”.", dims_ask: "na zapytanie", h_label: "wys.",
+    meta_title: "Tranquilune — legowiska dla psów",
+    skip: "Przejdź do treści", logo_label: "Tranquilune — strona główna", nav_label: "Menu główne",
+    menu_open: "Otwórz menu", menu_close: "Zamknij menu",
+    nav_collection: "Kolekcja", nav_sizes: "Rozmiary", nav_about: "O nas", nav_faq: "FAQ", nav_contact: "Kontakt",
+    hero_tag: "Legowiska dla psów",
+    hero_title: "Spokojny sen Twojego psa zaczyna się tutaj.",
+    hero_text: "Miękkie, ortopedyczne legowiska z wymiennymi pokrowcami, które można prać w pralce. Zaprojektowane, by pasowały do Twojego wnętrza i do potrzeb Twojego pupila.",
+    hero_cta: "Zobacz kolekcję", hero_cta2: "Dobierz rozmiar",
+    hero_alt: "Radosny owczarek belgijski w biegu na ciemnym tle",
+    chip_1: "Pianka memory", chip_2: "Pranie w 30 °C", chip_3: "Wysyłka PL · FR · UE",
+    col_eyebrow: "Kolekcja", col_title: "Nasza kolekcja",
+    col_text: "Każde legowisko szyjemy z myślą o wygodzie, trwałości i łatwym utrzymaniu czystości.",
+    col_ask: "Zapytaj o model",
+    buy: "Zamów", from: "od", sizes_label: "Dostępne rozmiary",
+    order_msg: "Dzień dobry, chciałbym/chciałabym zamówić legowisko „{name}”. Rozmiar: ",
+    size_eyebrow: "Przewodnik", size_title: "Jak dobrać rozmiar?",
+    size_text: "Rozmiar kanapy to jej wymiary zewnętrzne — pies śpi jednak na leżysku (materacu), które jest ok. 20 cm mniejsze, bo resztę zajmują boki. Zmierz psa od nosa do nasady ogona, gdy śpi wyciągnięty, i dodaj 15 cm — tyle powinno mieć leżysko. Jeśli pies śpi zwinięty w kłębek, zwykle wystarczy rozmiar mniejszy. Wymiary leżyska w tabeli są orientacyjne — dokładny wymiar materaca podajemy na karcie produktu.",
+    size_table: "Tabela rozmiarów", bar_inner: "leżysko ok. {inner} cm", calc_models: "Leżysko ok. {inner} cm · dostępne w: {models}",
+    calc_title: "Kalkulator rozmiaru", calc_len: "Długość psa (cm)", calc_ph: "np. 60",
+    calc_style: "Jak śpi?", calc_flat: "Wyciągnięty", calc_curl: "Zwinięty w kłębek",
+    calc_result: "Polecamy rozmiar {size}", calc_xl: "Nawet największy rozmiar (140 × 100 cm) może być za mały — napisz do nas, uszyjemy coś większego.",
+    calc_hint: "Wpisz długość psa, a podpowiemy rozmiar.",
+    about_eyebrow: "O nas", about_title: "Tranquilune — czyli spokojny księżyc",
+    about_text: "Wierzymy, że pies, który dobrze śpi, jest szczęśliwszy i zdrowszy. Dlatego tworzymy legowiska, które łączą wygodę z estetyką — tak, by z przyjemnością stały w salonie.",
+    about_1: "Wybieramy materiały przyjemne w dotyku i odporne na codzienne użytkowanie.",
+    about_2: "Pokrowce zdejmuje się w kilka sekund i pierze w pralce.",
+    about_3: "Wysyłamy do Polski, Francji i całej Unii Europejskiej.",
+    about_alt: "Owczarek belgijski malinois odpoczywający na różowym legowisku", about_stamp: "tranquille + lune",
+    faq_eyebrow: "Pomoc", faq_title: "Najczęstsze pytania",
+    ct_eyebrow: "Kontakt", ct_title: "Napisz do nas",
+    ct_text: "Masz pytanie o rozmiar, materiał lub zamówienie? Odpowiemy najszybciej, jak to możliwe.",
+    ct_phone: "Telefon", ct_hours: "Godziny", ct_hours_v: "Pon.–pt., 9:00–17:00",
+    f_name: "Imię", f_topic: "Temat", f_t1: "Pytanie o produkt", f_t2: "Dobór rozmiaru", f_t3: "Zamówienie", f_t4: "Inne",
+    f_msg: "Wiadomość", f_send: "Wyślij wiadomość", f_sending: "Wysyłanie…",
+    f_ok: "Dziękujemy! Odpowiemy najszybciej, jak to możliwe.",
+    e_required: "To pole jest wymagane.", e_email: "Podaj poprawny adres e-mail.", e_short: "Wiadomość jest za krótka (min. 10 znaków).",
+    ft_text: "Legowiska dla psów, które dają spokojny sen.", ft_shop: "Sklep", ft_info: "Informacje",
+    ft_ship: "Dostawa i zwroty", ft_terms: "Regulamin", ft_privacy: "Polityka prywatności", ft_follow: "Obserwuj nas",
+    ft_rights: "Wszelkie prawa zastrzeżone.", ft_photos: "Zdjęcia: Unsplash"
+  },
+  fr: {
+    view: "Voir", colors_label: "Coloris disponibles", color: "Coloris", pd_close: "Fermer", pd_photo: "Photo {n}", pd_zoom: "Agrandir la photo en plein écran", pd_prev: "Photo précédente", pd_next: "Photo suivante",
+    pd_size: "Taille", pd_dims: "Dimensions extérieures", pd_ship: "Expédition sous 48 h", pd_order: "Commander cette version", pd_ask: "Poser une question",
+    pd_desc: "Description", pd_feats: "Points forts", pd_specs: "Dimensions (l × L × h)", pd_trust: ["Lavable à 30 °C", "14 jours pour retourner", "Pour chien et chat"],
+    order_var: "{name}, coloris : {color}", pd_inner: "Matelas (dimensions intérieures)", pd_mattress: "matelas",
+    cats_label: "Catégories", cat_beds: "Paniers", cat_donuts: "Donuts", cat_toys: "Dodo",
+    pd_len: "Longueur", pd_dims_round: "Dimensions (diamètre × haut.)", pd_specs_round: "Dimensions (diamètre × haut.)",
+    order_toy: "Bonjour, je souhaite commander le doudou « {name} ».", dims_ask: "sur demande", h_label: "haut.",
+    meta_title: "Tranquilune — paniers pour chiens",
+    skip: "Aller au contenu", logo_label: "Tranquilune — accueil", nav_label: "Menu principal",
+    menu_open: "Ouvrir le menu", menu_close: "Fermer le menu",
+    nav_collection: "Collection", nav_sizes: "Tailles", nav_about: "À propos", nav_faq: "FAQ", nav_contact: "Contact",
+    hero_tag: "Paniers et coussins pour chiens",
+    hero_title: "Le sommeil paisible de votre chien commence ici.",
+    hero_text: "Des paniers moelleux et orthopédiques avec housses amovibles lavables en machine. Conçus pour s'accorder à votre intérieur et aux besoins de votre compagnon.",
+    hero_cta: "Voir la collection", hero_cta2: "Choisir la taille",
+    hero_alt: "Berger belge joyeux en pleine course sur fond sombre",
+    chip_1: "Mousse à mémoire", chip_2: "Lavable à 30 °C", chip_3: "Livraison FR · PL · UE",
+    col_eyebrow: "Collection", col_title: "Notre collection",
+    col_text: "Chaque panier est confectionné pour le confort, la durabilité et un entretien facile.",
+    col_ask: "Demander un modèle",
+    buy: "Commander", from: "dès", sizes_label: "Tailles disponibles",
+    order_msg: "Bonjour, je souhaite commander le panier « {name} ». Taille : ",
+    size_eyebrow: "Guide", size_title: "Comment choisir la taille ?",
+    size_text: "La taille indiquée correspond aux dimensions extérieures du canapé — mais votre chien dort sur le couchage (le matelas), environ 20 cm plus petit car les rebords prennent de la place. Mesurez votre chien du museau à la base de la queue lorsqu'il dort allongé et ajoutez 15 cm : c'est la longueur de couchage qu'il lui faut. S'il dort en boule, la taille inférieure suffit généralement. Les dimensions de couchage du tableau sont indicatives — la taille exacte du matelas figure sur la fiche produit.",
+    size_table: "Guide des tailles", bar_inner: "couchage env. {inner} cm", calc_models: "Couchage env. {inner} cm · disponible en : {models}",
+    calc_title: "Calculateur de taille", calc_len: "Longueur du chien (cm)", calc_ph: "ex. 60",
+    calc_style: "Comment dort-il ?", calc_flat: "Allongé", calc_curl: "En boule",
+    calc_result: "Nous recommandons la taille {size}", calc_xl: "Même la plus grande taille (140 × 100 cm) risque d'être petite — écrivez-nous, nous créerons un modèle sur mesure.",
+    calc_hint: "Indiquez la longueur de votre chien pour connaître sa taille.",
+    about_eyebrow: "À propos", about_title: "Tranquilune — une lune paisible",
+    about_text: "Nous croyons qu'un chien qui dort bien est plus heureux et en meilleure santé. C'est pourquoi nous créons des paniers qui allient confort et élégance — pour trôner fièrement dans votre salon.",
+    about_1: "Nous choisissons des matières douces au toucher et résistantes au quotidien.",
+    about_2: "Les housses s'enlèvent en quelques secondes et passent en machine.",
+    about_3: "Livraison en France, en Pologne et dans toute l'Union européenne.",
+    about_alt: "Berger belge malinois se reposant sur un panier rose", about_stamp: "tranquille + lune",
+    faq_eyebrow: "Aide", faq_title: "Questions fréquentes",
+    ct_eyebrow: "Contact", ct_title: "Écrivez-nous",
+    ct_text: "Une question sur la taille, la matière ou une commande ? Nous vous répondrons au plus vite.",
+    ct_phone: "Téléphone", ct_hours: "Horaires", ct_hours_v: "Lun.–ven., 9h00–17h00",
+    f_name: "Prénom", f_topic: "Sujet", f_t1: "Question sur un produit", f_t2: "Choix de la taille", f_t3: "Commande", f_t4: "Autre",
+    f_msg: "Message", f_send: "Envoyer le message", f_sending: "Envoi…",
+    f_ok: "Merci ! Nous vous répondrons au plus vite.",
+    e_required: "Ce champ est obligatoire.", e_email: "Veuillez saisir une adresse e-mail valide.", e_short: "Le message est trop court (10 caractères min.).",
+    ft_text: "Des paniers pour chiens qui offrent un sommeil paisible.", ft_shop: "Boutique", ft_info: "Informations",
+    ft_ship: "Livraison et retours", ft_terms: "Conditions générales", ft_privacy: "Politique de confidentialité", ft_follow: "Suivez-nous",
+    ft_rights: "Tous droits réservés.", ft_photos: "Photos : Unsplash"
+  },
+  en: {
+    view: "View", colors_label: "Available colours", color: "Colour", pd_close: "Close", pd_photo: "Photo {n}", pd_zoom: "View photo full screen", pd_prev: "Previous photo", pd_next: "Next photo",
+    pd_size: "Size", pd_dims: "External dimensions", pd_ship: "Ships within 48 h", pd_order: "Order this version", pd_ask: "Ask about this product",
+    pd_desc: "Description", pd_feats: "Highlights", pd_specs: "Dimensions (W × L × H)", pd_trust: ["Washable at 30 °C", "14-day returns", "For dogs and cats"],
+    order_var: "{name}, colour: {color}", pd_inner: "Mattress (inner dimensions)", pd_mattress: "mattress",
+    cats_label: "Categories", cat_beds: "Beds", cat_donuts: "Donut beds", cat_toys: "Toys",
+    pd_len: "Length", pd_dims_round: "Dimensions (diameter × height)", pd_specs_round: "Dimensions (diameter × height)",
+    order_toy: "Hello, I would like to order the “{name}” toy.", dims_ask: "on request", h_label: "height",
+    meta_title: "Tranquilune — dog beds",
+    skip: "Skip to content", logo_label: "Tranquilune — home", nav_label: "Main menu",
+    menu_open: "Open menu", menu_close: "Close menu",
+    nav_collection: "Collection", nav_sizes: "Sizes", nav_about: "About us", nav_faq: "FAQ", nav_contact: "Contact",
+    hero_tag: "Dog beds",
+    hero_title: "Your dog's peaceful sleep starts here.",
+    hero_text: "Soft, orthopaedic dog beds with removable, machine-washable covers. Designed to suit your home and your dog's needs.",
+    hero_cta: "View the collection", hero_cta2: "Find the right size",
+    hero_alt: "Happy Belgian Shepherd running on a dark background",
+    chip_1: "Memory foam", chip_2: "Washable at 30 °C", chip_3: "Shipping FR · PL · EU",
+    col_eyebrow: "Collection", col_title: "Our collection",
+    col_text: "Every bed is made with comfort, durability and easy cleaning in mind.",
+    col_ask: "Ask about a model",
+    buy: "Order", from: "from", sizes_label: "Available sizes",
+    order_msg: "Hello, I would like to order the “{name}” bed. Size: ",
+    size_eyebrow: "Guide", size_title: "How to choose the size?",
+    size_text: "Sizes are the sofa's outer dimensions — but your dog sleeps on the sleeping area (the mattress), which is about 20 cm smaller because the sides take up space. Measure your dog from the nose to the base of the tail while it sleeps stretched out and add 15 cm — that's the sleeping length it needs. If your dog sleeps curled up, a smaller size is usually enough. Sleeping-area sizes in the chart are approximate — exact mattress sizes are listed on the product page.",
+    size_table: "Size chart", bar_inner: "sleeping area approx. {inner} cm", calc_models: "Sleeping area approx. {inner} cm · available in: {models}",
+    calc_title: "Size calculator", calc_len: "Dog length (cm)", calc_ph: "e.g. 60",
+    calc_style: "How does it sleep?", calc_flat: "Stretched out", calc_curl: "Curled up",
+    calc_result: "We recommend size {size}", calc_xl: "Even the largest size (140 × 100 cm) may be too small — write to us and we will make something bigger.",
+    calc_hint: "Enter your dog's length and we'll suggest a size.",
+    about_eyebrow: "About us", about_title: "Tranquilune — a peaceful moon",
+    about_text: "We believe a dog that sleeps well is happier and healthier. That's why we create beds that combine comfort with style — so they look great in your living room.",
+    about_1: "We choose materials that are soft to the touch and built for everyday use.",
+    about_2: "Covers come off in seconds and go straight into the washing machine.",
+    about_3: "We ship to France, Poland and across the European Union.",
+    about_alt: "Belgian Malinois resting on a pink dog bed", about_stamp: "tranquille + lune",
+    faq_eyebrow: "Help", faq_title: "Frequently asked questions",
+    ct_eyebrow: "Contact", ct_title: "Write to us",
+    ct_text: "Have a question about size, materials or an order? We'll get back to you as soon as possible.",
+    ct_phone: "Phone", ct_hours: "Hours", ct_hours_v: "Mon–Fri, 9:00–17:00",
+    f_name: "First name", f_topic: "Subject", f_t1: "Product question", f_t2: "Choosing a size", f_t3: "Order", f_t4: "Other",
+    f_msg: "Message", f_send: "Send message", f_sending: "Sending…",
+    f_ok: "Thank you! We'll get back to you as soon as possible.",
+    e_required: "This field is required.", e_email: "Please enter a valid email address.", e_short: "The message is too short (min. 10 characters).",
+    ft_text: "Dog beds for a peaceful night's sleep.", ft_shop: "Shop", ft_info: "Information",
+    ft_ship: "Shipping and returns", ft_terms: "Terms and conditions", ft_privacy: "Privacy policy", ft_follow: "Follow us",
+    ft_rights: "All rights reserved.", ft_photos: "Photos: Unsplash"
+  },
+  de: {
+    view: "Ansehen", colors_label: "Verfügbare Farben", color: "Farbe", pd_close: "Schließen", pd_photo: "Foto {n}", pd_zoom: "Foto im Vollbild ansehen", pd_prev: "Vorheriges Foto", pd_next: "Nächstes Foto",
+    pd_size: "Größe", pd_dims: "Außenmaße", pd_ship: "Versand innerhalb von 48 Std.", pd_order: "Diese Variante bestellen", pd_ask: "Frage zum Produkt",
+    pd_desc: "Beschreibung", pd_feats: "Vorteile", pd_specs: "Maße (B × L × H)", pd_trust: ["Waschbar bei 30 °C", "14 Tage Rückgabe", "Für Hund und Katze"],
+    order_var: "{name}, Farbe: {color}", pd_inner: "Matratze (Innenmaße)", pd_mattress: "Matratze",
+    cats_label: "Kategorien", cat_beds: "Betten", cat_donuts: "Donut-Betten", cat_toys: "Spielzeug",
+    pd_len: "Länge", pd_dims_round: "Maße (Durchmesser × Höhe)", pd_specs_round: "Maße (Durchmesser × Höhe)",
+    order_toy: "Guten Tag, ich möchte das Spielzeug „{name}“ bestellen.", dims_ask: "auf Anfrage", h_label: "Höhe",
+    meta_title: "Tranquilune — Hundebetten",
+    skip: "Zum Inhalt springen", logo_label: "Tranquilune — Startseite", nav_label: "Hauptmenü",
+    menu_open: "Menü öffnen", menu_close: "Menü schließen",
+    nav_collection: "Kollektion", nav_sizes: "Größen", nav_about: "Über uns", nav_faq: "FAQ", nav_contact: "Kontakt",
+    hero_tag: "Hundebetten",
+    hero_title: "Der ruhige Schlaf Ihres Hundes beginnt hier.",
+    hero_text: "Weiche, orthopädische Hundebetten mit abnehmbaren, waschmaschinenfesten Bezügen. Gestaltet, um zu Ihrem Zuhause und den Bedürfnissen Ihres Hundes zu passen.",
+    hero_cta: "Kollektion ansehen", hero_cta2: "Größe wählen",
+    hero_alt: "Fröhlicher Belgischer Schäferhund im Lauf vor dunklem Hintergrund",
+    chip_1: "Memory-Schaum", chip_2: "Waschbar bei 30 °C", chip_3: "Versand FR · PL · EU",
+    col_eyebrow: "Kollektion", col_title: "Unsere Kollektion",
+    col_text: "Jedes Bett nähen wir mit Blick auf Komfort, Langlebigkeit und einfache Pflege.",
+    col_ask: "Modell anfragen",
+    buy: "Bestellen", from: "ab", sizes_label: "Verfügbare Größen",
+    order_msg: "Guten Tag, ich möchte das Hundebett „{name}“ bestellen. Größe: ",
+    size_eyebrow: "Ratgeber", size_title: "Wie wähle ich die Größe?",
+    size_text: "Die Größe gibt die Außenmaße des Sofas an — Ihr Hund liegt aber auf der Liegefläche (der Matratze), die etwa 20 cm kleiner ist, weil die Ränder Platz einnehmen. Messen Sie Ihren Hund von der Nase bis zum Schwanzansatz, während er ausgestreckt schläft, und addieren Sie 15 cm — so lang sollte die Liegefläche sein. Schläft er zusammengerollt, reicht meist eine Größe kleiner. Die Liegeflächen in der Tabelle sind Richtwerte — die genauen Matratzenmaße finden Sie beim Produkt.",
+    size_table: "Größentabelle", bar_inner: "Liegefläche ca. {inner} cm", calc_models: "Liegefläche ca. {inner} cm · erhältlich in: {models}",
+    calc_title: "Größenrechner", calc_len: "Länge des Hundes (cm)", calc_ph: "z. B. 60",
+    calc_style: "Wie schläft er?", calc_flat: "Ausgestreckt", calc_curl: "Zusammengerollt",
+    calc_result: "Wir empfehlen Größe {size}", calc_xl: "Selbst die größte Größe (140 × 100 cm) könnte zu klein sein — schreiben Sie uns, wir fertigen etwas Größeres an.",
+    calc_hint: "Geben Sie die Länge Ihres Hundes ein, und wir schlagen eine Größe vor.",
+    about_eyebrow: "Über uns", about_title: "Tranquilune — der ruhige Mond",
+    about_text: "Wir glauben, dass ein Hund, der gut schläft, glücklicher und gesünder ist. Deshalb gestalten wir Betten, die Komfort und Ästhetik verbinden — damit sie auch im Wohnzimmer eine gute Figur machen.",
+    about_1: "Wir wählen Materialien, die sich angenehm anfühlen und dem Alltag standhalten.",
+    about_2: "Die Bezüge lassen sich in Sekunden abnehmen und in der Maschine waschen.",
+    about_3: "Wir liefern nach Frankreich, Polen und in die gesamte Europäische Union.",
+    about_alt: "Belgischer Malinois ruht auf einem rosa Hundebett", about_stamp: "tranquille + lune",
+    faq_eyebrow: "Hilfe", faq_title: "Häufige Fragen",
+    ct_eyebrow: "Kontakt", ct_title: "Schreiben Sie uns",
+    ct_text: "Haben Sie eine Frage zu Größe, Material oder Bestellung? Wir antworten so schnell wie möglich.",
+    ct_phone: "Telefon", ct_hours: "Öffnungszeiten", ct_hours_v: "Mo.–Fr., 9:00–17:00 Uhr",
+    f_name: "Vorname", f_topic: "Betreff", f_t1: "Frage zum Produkt", f_t2: "Größenwahl", f_t3: "Bestellung", f_t4: "Sonstiges",
+    f_msg: "Nachricht", f_send: "Nachricht senden", f_sending: "Wird gesendet…",
+    f_ok: "Vielen Dank! Wir melden uns so schnell wie möglich.",
+    e_required: "Dieses Feld ist erforderlich.", e_email: "Bitte geben Sie eine gültige E-Mail-Adresse ein.", e_short: "Die Nachricht ist zu kurz (mind. 10 Zeichen).",
+    ft_text: "Hundebetten für einen ruhigen Schlaf.", ft_shop: "Shop", ft_info: "Informationen",
+    ft_ship: "Versand und Rückgabe", ft_terms: "AGB", ft_privacy: "Datenschutzerklärung", ft_follow: "Folgen Sie uns",
+    ft_rights: "Alle Rechte vorbehalten.", ft_photos: "Fotos: Unsplash"
+  }
+};
+
+const ICONS = {
+  ortho: '<path d="M3 17c4-6 16-6 20 0v3H3z M7 13c3-3 9-3 12 0" />',
+  wash:  '<path d="M5 6h16l-1.5 15h-13z M4 6h18" /><circle cx="13" cy="14" r="4" />',
+  moon:  '<path d="M17 3a9 9 0 1 0 5 16A7.5 7.5 0 0 1 17 3z" />',
+  ship:  '<path d="M2 7h13v10H2z M15 11h4.5l3 3v3H15z" /><circle cx="6.5" cy="19" r="1.8" /><circle cx="18.5" cy="19" r="1.8" />'
+};
+const PERKS = [
+  { i: "ortho", pl: ["Pianka ortopedyczna", "Wspiera stawy i kręgosłup"],               fr: ["Mousse orthopédique", "Soutient articulations et dos"],
+                en: ["Orthopaedic foam", "Supports joints and spine"],                  de: ["Orthopädischer Schaum", "Stützt Gelenke und Wirbelsäule"] },
+  { i: "wash",  pl: ["Pranie w pralce", "Zdejmowany pokrowiec"],                        fr: ["Lavable en machine", "Housse amovible"],
+                en: ["Machine washable", "Removable cover"],                            de: ["Maschinenwaschbar", "Abnehmbarer Bezug"] },
+  { i: "moon",  pl: ["Spokojny sen", "Wysokie brzegi dają poczucie bezpieczeństwa"],   fr: ["Sommeil paisible", "Rebords hauts et rassurants"],
+                en: ["Peaceful sleep", "High sides for a sense of security"],           de: ["Ruhiger Schlaf", "Hohe Ränder geben Geborgenheit"] },
+  { i: "ship",  pl: ["Wysyłka PL, FR i UE", "Szybka dostawa"],                          fr: ["Livraison FR, PL et UE", "Expédition rapide"],
+                en: ["Shipping to FR, PL and the EU", "Fast delivery"],                 de: ["Versand nach FR, PL und in die EU", "Schnelle Lieferung"] }
+];
+
+const TOY_TXT = {
+  pl: { type: "Pluszowa zabawka dla psa", badge: "Piszczy", approx: "ok.", where: { limbs: "kończynach", tentacles: "mackach" },
+        desc: (o) => o.squeak ? `Prążkowany pluszak${o.len ? ` (ok. ${o.len})` : ""} z piszczałką i szeleszczącym papierem.` : "Prążkowany pluszak do przytulania, noszenia i aportowania.",
+        lead: "Miękki, prążkowany plusz — do przytulania, noszenia i aportowania.",
+        long: (o, n) => `${n} to miękka zabawka z prążkowanego pluszu, którą pies chętnie nosi, przytula i aportuje.${o.squeak ? ` W środku ma piszczałkę, a w ${TOY_TXT.pl.where[o.squeak]} szeleszczący papier, który zachęca do zabawy.` : ""} To nie jest gryzak — psom, które mocno gryzą, dawaj ją pod nadzorem.`,
+        feats: (o) => ["Miękki, prążkowany plusz", o.len && `Długość ok. ${o.len}`, o.squeak && "Piszczałka w środku", o.squeak && `Szeleszczący papier w ${TOY_TXT.pl.where[o.squeak]}`, "Do przytulania, noszenia i aportowania", "Zabawa pod nadzorem — to nie jest gryzak"],
+        trust: (o) => ["Miękki plusz", "14 dni na zwrot", o.squeak ? "Z piszczałką" : "Dla psa"] },
+  fr: { type: "Doudou pour chien", badge: "Couine", approx: "env.", where: { limbs: "les pattes", tentacles: "les tentacules" },
+        desc: (o) => o.squeak ? `Doudou en peluche côtelée${o.len ? ` (env. ${o.len})` : ""} avec couineur et papier froissé.` : "Doudou en peluche côtelée à câliner, porter et rapporter.",
+        lead: "Peluche côtelée toute douce — à câliner, porter et rapporter.",
+        long: (o, n) => `${n} est un doudou en peluche côtelée tout doux que votre chien aimera porter, câliner et rapporter.${o.squeak ? ` Il cache un couineur, et du papier froissé dans ${TOY_TXT.fr.where[o.squeak]} rend le jeu encore plus amusant.` : ""} Ce n'est pas un jouet à mâcher — pour les grands mâcheurs, jouez sous surveillance.`,
+        feats: (o) => ["Peluche côtelée toute douce", o.len && `Longueur env. ${o.len}`, o.squeak && "Couineur à l'intérieur", o.squeak && `Papier froissé dans ${TOY_TXT.fr.where[o.squeak]}`, "À câliner, porter et rapporter", "Jeu sous surveillance — ce n'est pas un jouet à mâcher"],
+        trust: (o) => ["Peluche douce", "14 jours pour retourner", o.squeak ? "Avec couineur" : "Pour chien"] },
+  en: { type: "Plush dog toy", badge: "Squeaky", approx: "approx.", where: { limbs: "limbs", tentacles: "tentacles" },
+        desc: (o) => o.squeak ? `Ribbed plush toy${o.len ? ` (approx. ${o.len})` : ""} with a squeaker and crinkle paper.` : "Ribbed plush toy for cuddling, carrying and fetching.",
+        lead: "Soft ribbed plush — for cuddling, carrying and fetching.",
+        long: (o, n) => `The ${n} is a soft ribbed-plush toy your dog will love to carry, cuddle and fetch.${o.squeak ? ` It has a squeaker inside and crinkle paper in its ${TOY_TXT.en.where[o.squeak]} to keep playtime exciting.` : ""} It is not a chew toy — for strong chewers, play under supervision.`,
+        feats: (o) => ["Soft ribbed plush", o.len && `Length approx. ${o.len}`, o.squeak && "Squeaker inside", o.squeak && `Crinkle paper in the ${TOY_TXT.en.where[o.squeak]}`, "For cuddling, carrying and fetching", "Supervised play — not a chew toy"],
+        trust: (o) => ["Soft plush", "14-day returns", o.squeak ? "Squeaky" : "For dogs"] },
+  de: { type: "Plüschspielzeug für Hunde", badge: "Quietscht", approx: "ca.", where: { limbs: "Gliedmaßen", tentacles: "Tentakeln" },
+        desc: (o) => o.squeak ? `Gerippter Plüsch${o.len ? ` (ca. ${o.len})` : ""} mit Quietscher und Knisterpapier.` : "Gerippter Plüsch zum Kuscheln, Tragen und Apportieren.",
+        lead: "Weicher, gerippter Plüsch — zum Kuscheln, Tragen und Apportieren.",
+        long: (o, n) => `${n} ist ein weiches Spielzeug aus geripptem Plüsch, das Ihr Hund gern trägt, kuschelt und apportiert.${o.squeak ? ` Im Inneren steckt ein Quietscher, und Knisterpapier in den ${TOY_TXT.de.where[o.squeak]} macht das Spiel noch spannender.` : ""} Es ist kein Kauspielzeug — bei starken Kauern nur unter Aufsicht spielen.`,
+        feats: (o) => ["Weicher, gerippter Plüsch", o.len && `Länge ca. ${o.len}`, o.squeak && "Quietscher im Inneren", o.squeak && `Knisterpapier in den ${TOY_TXT.de.where[o.squeak]}`, "Zum Kuscheln, Tragen und Apportieren", "Spielen unter Aufsicht — kein Kauspielzeug"],
+        trust: (o) => ["Weicher Plüsch", "14 Tage Rückgabe", o.squeak ? "Mit Quietscher" : "Für Hunde"] }
+};
+
+function toy(o) {
+  const p = { id: o.id, cat: "toys", pln: o.pln, eur: o.eur, len: o.len, sizes: [], dims: [],
+    colors: [{ k: o.id, hex: o.hex, imgs: [`zabawki/${o.img}`], ...o.col }] };
+  for (const [lang, x] of Object.entries(TOY_TXT)) {
+    const name = o.names[lang];
+    p[lang] = { name, type: x.type, badge: o.squeak ? x.badge : "", desc: x.desc(o), lead: x.lead,
+                long: x.long(o, name), feats: x.feats(o).filter(Boolean), trust: x.trust(o) };
+  }
+  return p;
+}
+
+const PRODUCTS = [
+  { id: "silver", pln: 152, eur: 36, sizes: ["65 × 50", "80 × 60", "100 × 80", "125 × 90", "140 × 100"],
+    dims: ["65 × 50 × 18 cm", "80 × 60 × 21 cm", "100 × 80 × 24 cm", "125 × 90 × 26 cm", "140 × 100 × 26 cm"],
+    colors: [
+      { k: "bezowa",    hex: "#e8dfcd", pl: "beżowa",    fr: "beige",       en: "beige", de: "Beige" },
+      { k: "szara",     hex: "#8f8c89", pl: "szara",     fr: "gris",        en: "grey",  de: "Grau" },
+      { k: "rozowa",    hex: "#e4b9be", pl: "różowa",    fr: "rose",        en: "pink",  de: "Rosa" },
+      { k: "brazowa",   hex: "#6e4b37", pl: "brązowa",   fr: "marron",      en: "brown", de: "Braun" },
+      { k: "ruda",      hex: "#b8693a", pl: "ruda",      fr: "roux",        en: "ginger", de: "Rostrot" },
+      { k: "zielona",   hex: "#6c7a5a", pl: "zielona",   fr: "vert",        en: "green", de: "Grün" },
+      { k: "granatowa", hex: "#283350", pl: "granatowa", fr: "bleu marine", en: "navy",  de: "Marineblau" }
+    ],
+    pl: { name: "Silver", type: "Kanapa dla psa i kota", badge: "Nowość",
+          desc: "Miękka kanapa z prążkowanego pluszu z wysokimi bokami — w 7 kolorach i 5 rozmiarach.",
+          lead: "Miękka, wygodna i w pełni rozbieralna do prania.",
+          long: "Przytulna kanapa na codzienny odpoczynek, uszyta z miękkiego, prążkowanego pluszu, który jest przyjemny w dotyku i dobrze trzyma ciepło. Podwyższone boki stanowią wygodne oparcie dla głowy, a wypełnienie dopasowuje się do kształtu ciała pupila. Pokrowce zdejmuje się dzięki zamkom i pierze w pralce, więc legowisko zawsze pozostaje świeże.",
+          feats: ["W pełni rozbieralna — pokrowce na zamek, pranie w 30 °C", "Miękki, prążkowany plusz, ciepły i przyjemny w dotyku", "Podwyższone boki — oparcie dla głowy i poczucie bezpieczeństwa", "Wypełnienie dopasowuje się do ciała i daje podparcie", "Dla psa i dla kota", "Mocne szwy i trwałe materiały", "Lekka — łatwo przenieść do innego pokoju", "Elegancki wygląd, który pasuje do każdego wnętrza"] },
+    fr: { name: "Silver", type: "Canapé pour chien et chat", badge: "Nouveau",
+          desc: "Canapé en peluche côtelée douce à rebords hauts — 7 coloris et 5 tailles.",
+          lead: "Doux, confortable et entièrement déhoussable.",
+          long: "Un canapé douillet pour le repos de tous les jours, en peluche côtelée douce au toucher qui garde bien la chaleur. Les rebords surélevés offrent un appui confortable pour la tête et le garnissage épouse la forme du corps de votre compagnon. Les housses s'enlèvent grâce aux fermetures éclair et passent en machine : le panier reste toujours frais.",
+          feats: ["Entièrement déhoussable — housses zippées, lavage à 30 °C", "Peluche côtelée douce, chaude et agréable au toucher", "Rebords surélevés — appui pour la tête et sentiment de sécurité", "Garnissage qui épouse le corps et offre du soutien", "Pour chien et pour chat", "Coutures solides et matières durables", "Léger — facile à déplacer d'une pièce à l'autre", "Look élégant qui s'accorde à tout intérieur"] },
+    en: { name: "Silver", type: "Sofa for dogs and cats", badge: "New",
+          desc: "Soft ribbed-plush sofa with high sides — in 7 colours and 5 sizes.",
+          lead: "Soft, comfortable and fully removable for washing.",
+          long: "A cosy sofa for everyday rest, made of soft ribbed plush that is pleasant to the touch and keeps the warmth in. The raised sides make a comfortable headrest, and the filling adapts to your pet's body shape. The covers come off with zips and go in the washing machine, so the bed always stays fresh.",
+          feats: ["Fully removable — zipped covers, washable at 30 °C", "Soft ribbed plush, warm and pleasant to the touch", "Raised sides — a headrest and a sense of security", "Filling adapts to the body and gives support", "For dogs and for cats", "Strong seams and durable materials", "Lightweight — easy to move to another room", "Elegant look that suits any interior"] },
+    de: { name: "Silver", type: "Sofa für Hund und Katze", badge: "Neu",
+          desc: "Weiches Sofa aus geripptem Plüsch mit hohen Rändern — in 7 Farben und 5 Größen.",
+          lead: "Weich, bequem und komplett abziehbar zum Waschen.",
+          long: "Ein gemütliches Sofa für die tägliche Ruhe aus weichem, geripptem Plüsch, der sich angenehm anfühlt und die Wärme hält. Die erhöhten Ränder sind eine bequeme Kopfstütze, und die Füllung passt sich der Körperform Ihres Lieblings an. Die Bezüge lassen sich per Reißverschluss abnehmen und in der Maschine waschen — so bleibt das Bett immer frisch.",
+          feats: ["Komplett abziehbar — Bezüge mit Reißverschluss, waschbar bei 30 °C", "Weicher, gerippter Plüsch, warm und angenehm", "Erhöhte Ränder — Kopfstütze und Geborgenheit", "Füllung passt sich dem Körper an und stützt", "Für Hund und Katze", "Stabile Nähte und langlebige Materialien", "Leicht — einfach in einen anderen Raum zu tragen", "Elegante Optik, die zu jedem Interieur passt"] } },
+
+  { id: "ortho-sztruks", pln: 242, eur: 57, sizes: ["80 × 65", "100 × 80", "125 × 90", "140 × 100"],
+    dims: ["80 × 65 cm", "100 × 80 cm", "125 × 90 cm", "140 × 100 cm"],
+    extra: [{ src: "ortopedy/Gąbka.png", zoom: 1.5, cap: { pl: "Pianka memory visco — dopasowuje się do ciała", fr: "Mousse à mémoire de forme visco — épouse le corps", en: "Memory visco foam — moulds to the body", de: "Memory-Visco-Schaum — passt sich dem Körper an" } }],
+    colors: [
+      { k: "szare",       hex: "#a9a9ab", imgs: ["ortopedy/szare.png", "ortopedy/szare (2).png"],           pl: "szare",       fr: "gris",          en: "grey",        de: "Grau" },
+      { k: "grafitowe",   hex: "#4a4a50", imgs: ["ortopedy/grafitowe.png", "ortopedy/grafitowe (2).png"],   pl: "grafitowe",   fr: "graphite",      en: "graphite",    de: "Graphit" },
+      { k: "czarne",      hex: "#1d1d1f", imgs: ["ortopedy/czarne.png", "ortopedy/czarne (2).png"],         pl: "czarne",      fr: "noir",          en: "black",       de: "Schwarz" },
+      { k: "rozowe",      hex: "#e58a7f", imgs: ["ortopedy/różowe.png", "ortopedy/różowe (2).png"],         pl: "różowe",      fr: "rose",          en: "pink",        de: "Rosa" },
+      { k: "zielone",     hex: "#1f4d3d", imgs: ["ortopedy/zielone.png", "ortopedy/zielone (2).png"],       pl: "zielone",     fr: "vert",          en: "green",       de: "Grün" },
+      { k: "granatowe",   hex: "#1f3a78", imgs: ["ortopedy/granatowe.png"],                                 pl: "granatowe",   fr: "bleu marine",   en: "navy",        de: "Marineblau" },
+      { k: "bezowe",      hex: "#ece5d3", imgs: ["ortopedy/beżowe.png", "ortopedy/beżowe (2).png"],         pl: "beżowe",      fr: "beige",         en: "beige",       de: "Beige" },
+      { k: "jasnobrazowe",hex: "#d9b59a", imgs: ["ortopedy/brązowe.png", "ortopedy/brązowe (2).png"],       pl: "jasnobrązowe",fr: "brun clair",    en: "light brown", de: "Hellbraun" },
+      { k: "brazowe",     hex: "#4b3329", imgs: ["ortopedy/brązowe (3).png", "ortopedy/brązowe (4).png"],   pl: "brązowe",     fr: "marron",        en: "brown",       de: "Braun" }
+    ],
+    pl: { name: "Legowisko ortopedyczne", type: "Legowisko ortopedyczne ze sztruksu", badge: "Ortopedyczne",
+          desc: "Sztruksowa kanapa z ortopedycznym dnem 6 cm (4 cm pianki + 2 cm memory visco) — 9 kolorów, 4 rozmiary.",
+          lead: "Miękki sztruks, ortopedyczne dno 6 cm i pokrowiec na zamek.",
+          long: "Elegancka kanapa ze sztruksu — miękkiego, aksamitnego w dotyku i dobrze trzymającego ciepło jesienią i zimą. Dno ma 6 cm i łączy 4 cm pianki z 2 cm pianki memory visco, dzięki czemu odciąża stawy. Legowisko sprawdzi się u seniorów, dużych ras i psów z problemami ze stawami. Boki wypełnia elastyczna gąbka, a sztruks jest odporny na ścieranie, rozdzieranie i rozciąganie. Całość jest rozbieralna — pokrowiec zdejmiesz dzięki wszytemu zamkowi.",
+          feats: ["Ortopedyczne dno 6 cm: 4 cm pianki + 2 cm pianki memory visco", "Miękki, aksamitny sztruks — ciepły i przyjemny w dotyku", "Boki z elastycznej gąbki — wygodne oparcie dla głowy", "Dla seniorów, dużych ras i psów z problemami ze stawami", "Materiał odporny na ścieranie, rozdzieranie i rozciąganie", "W całości rozbieralne — pokrowiec na zamek", "Pranie w 30 °C, nie prasować i nie suszyć w suszarce"],
+          trust: ["Pranie w 30 °C", "14 dni na zwrot", "Pianka memory visco"] },
+    fr: { name: "Panier orthopédique", type: "Panier orthopédique en velours côtelé", badge: "Orthopédique",
+          desc: "Canapé en velours côtelé avec fond orthopédique de 6 cm (4 cm de mousse + 2 cm de mémoire de forme) — 9 coloris, 4 tailles.",
+          lead: "Velours côtelé doux, fond orthopédique de 6 cm et housse zippée.",
+          long: "Un canapé élégant en velours côtelé, doux et soyeux au toucher, qui garde bien la chaleur en automne et en hiver. Le fond de 6 cm associe 4 cm de mousse et 2 cm de mousse à mémoire de forme visco pour soulager les articulations. Idéal pour les chiens seniors, les grandes races et les chiens aux articulations fragiles. Les rebords sont garnis de mousse élastique et le velours résiste à l'abrasion, aux déchirures et à l'étirement. Entièrement déhoussable grâce à une fermeture éclair cousue.",
+          feats: ["Fond orthopédique de 6 cm : 4 cm de mousse + 2 cm de mémoire de forme visco", "Velours côtelé doux et soyeux — chaud et agréable", "Rebords en mousse élastique — appui confortable pour la tête", "Pour chiens seniors, grandes races et articulations fragiles", "Matière résistante à l'abrasion, aux déchirures et à l'étirement", "Entièrement déhoussable — housse zippée", "Lavage à 30 °C, ne pas repasser ni sécher en machine"],
+          trust: ["Lavable à 30 °C", "14 jours pour retourner", "Mémoire de forme visco"] },
+    en: { name: "Orthopaedic bed", type: "Orthopaedic corduroy dog bed", badge: "Orthopaedic",
+          desc: "Corduroy sofa with a 6 cm orthopaedic base (4 cm foam + 2 cm memory visco) — 9 colours, 4 sizes.",
+          lead: "Soft corduroy, a 6 cm orthopaedic base and a zipped cover.",
+          long: "An elegant corduroy sofa, soft and velvety to the touch, that keeps warm in autumn and winter. The 6 cm base combines 4 cm of foam with 2 cm of memory visco foam to take pressure off the joints. A great choice for senior dogs, large breeds and dogs with joint problems. The sides are filled with elastic foam, and the corduroy resists abrasion, tearing and stretching. Fully removable thanks to a sewn-in zip.",
+          feats: ["6 cm orthopaedic base: 4 cm foam + 2 cm memory visco foam", "Soft, velvety corduroy — warm and pleasant to the touch", "Elastic foam sides — a comfortable headrest", "For senior dogs, large breeds and dogs with joint problems", "Resistant to abrasion, tearing and stretching", "Fully removable — zipped cover", "Wash at 30 °C, do not iron or tumble-dry"],
+          trust: ["Washable at 30 °C", "14-day returns", "Memory visco foam"] },
+    de: { name: "Orthopädisches Hundebett", type: "Orthopädisches Hundebett aus Cord", badge: "Orthopädisch",
+          desc: "Cord-Sofa mit 6 cm orthopädischem Boden (4 cm Schaum + 2 cm Memory Visco) — 9 Farben, 4 Größen.",
+          lead: "Weicher Cord, 6 cm orthopädischer Boden und Bezug mit Reißverschluss.",
+          long: "Ein elegantes Sofa aus Cord, weich und samtig im Griff, das im Herbst und Winter gut wärmt. Der 6 cm starke Boden verbindet 4 cm Schaum mit 2 cm Memory-Visco-Schaum und entlastet die Gelenke. Ideal für Senioren, große Rassen und Hunde mit Gelenkproblemen. Die Ränder sind mit elastischem Schaum gefüllt, und der Cord ist abrieb-, reiß- und dehnfest. Komplett abziehbar dank eingenähtem Reißverschluss.",
+          feats: ["6 cm orthopädischer Boden: 4 cm Schaum + 2 cm Memory-Visco-Schaum", "Weicher, samtiger Cord — warm und angenehm", "Ränder aus elastischem Schaum — bequeme Kopfstütze", "Für Senioren, große Rassen und Hunde mit Gelenkproblemen", "Abrieb-, reiß- und dehnfestes Material", "Komplett abziehbar — Bezug mit Reißverschluss", "Waschen bei 30 °C, nicht bügeln, nicht im Trockner trocknen"],
+          trust: ["Waschbar bei 30 °C", "14 Tage Rückgabe", "Memory-Visco-Schaum"] } },
+
+  { id: "kanapa-ortho", pln: 270, eur: 64, sizes: ["80 × 60", "100 × 80", "125 × 90", "140 × 100"],
+    dims:  [null, "100 × 80 × 24 cm", "125 × 90 × 26 cm", "140 × 100 × 26 cm"],
+    inner: [null, "80 × 60 × 6 cm", "100 × 70 × 6 cm", "120 × 80 × 6 cm"],
+    extra: [{ src: "ortopedy/Grafitowa.png", zoom: 1.2, cap: { pl: "Materac 6 cm z pianki memory", fr: "Matelas de 6 cm à mémoire de forme", en: "6 cm memory foam mattress", de: "6 cm Matratze aus Memory-Schaum" } }],
+    colors: [
+      { k: "bezowa",    hex: "#c9b39a", imgs: ["ortopedy/beżowa (6).png", "ortopedy/Beżowa (5).png", "ortopedy/Beżowa (3).png", "ortopedy/Beżowa (4).png", "ortopedy/Beżowa (2).png"],
+        pl: "beżowa", fr: "beige", en: "beige", de: "Beige" },
+      { k: "grafitowa", hex: "#3a3a3c", imgs: ["ortopedy/Czarna.png", "ortopedy/Grafitowa (2).png", "ortopedy/Grafitowa (4).png", "ortopedy/Grafitowa (5).png", "ortopedy/Grafitowa (3).png"],
+        pl: "grafitowa", fr: "graphite", en: "graphite", de: "Graphit" },
+      { k: "szara",     hex: "#d3cec6", imgs: ["ortopedy/Szara.png", "ortopedy/Szara (2).png", "ortopedy/szara (8).png", "ortopedy/Szara (3).png"],
+        pl: "szara", fr: "gris clair", en: "light grey", de: "Hellgrau" }
+    ],
+    pl: { name: "Kanapa Ortopedyczna", type: "Kanapa ortopedyczna z materacem", badge: "Pianka memory",
+          desc: "Kanapa z wyjmowanym materacem 6 cm z pianki memory — 3 kolory, 4 rozmiary.",
+          lead: "Wyjmowany materac z pianki memory i mocna tkanina obiciowa.",
+          long: "Ortopedyczna kanapa z wyjmowanym materacem z pianki memory, która dopasowuje się do ciała psa i odciąża punkty nacisku. Polecana dla starszych psów, psów po urazach oraz dużych i olbrzymich ras. Pokrowiec uszyto z mocnej tkaniny obiciowej, odpornej na ścieranie, drapanie i obciążenia. Zdejmuje się go do prania, a materac również można wyjąć i wyprać.",
+          feats: ["Wyjmowany materac 6 cm z pianki memory", "Pianka dopasowuje się do ciała i odciąża stawy", "Dla seniorów, psów po urazach, dużych i olbrzymich ras", "Mocna tkanina obiciowa — odporna na ścieranie, drapanie i obciążenia", "Zdejmowany pokrowiec, materac też do prania", "Pranie w 30 °C, nie prasować i nie suszyć w suszarce"],
+          trust: ["Pranie w 30 °C", "14 dni na zwrot", "Materac memory 6 cm"] },
+    fr: { name: "Canapé orthopédique", type: "Canapé orthopédique avec matelas", badge: "Mémoire de forme",
+          desc: "Canapé avec matelas amovible de 6 cm en mousse à mémoire de forme — 3 coloris, 4 tailles.",
+          lead: "Matelas amovible à mémoire de forme et tissu d'ameublement résistant.",
+          long: "Un canapé orthopédique avec matelas amovible en mousse à mémoire de forme, qui épouse le corps du chien et soulage les points de pression. Recommandé pour les chiens âgés, les chiens après une blessure et les grandes et très grandes races. La housse est en tissu d'ameublement résistant à l'abrasion, aux griffures et aux charges. Elle s'enlève pour le lavage, et le matelas se retire et se lave aussi.",
+          feats: ["Matelas amovible de 6 cm en mousse à mémoire de forme", "La mousse épouse le corps et soulage les articulations", "Pour chiens âgés, après blessure, grandes et très grandes races", "Tissu résistant à l'abrasion, aux griffures et aux charges", "Housse amovible, matelas lavable aussi", "Lavage à 30 °C, ne pas repasser ni sécher en machine"],
+          trust: ["Lavable à 30 °C", "14 jours pour retourner", "Matelas mémoire 6 cm"] },
+    en: { name: "Orthopaedic sofa", type: "Orthopaedic sofa with mattress", badge: "Memory foam",
+          desc: "Sofa with a removable 6 cm memory foam mattress — 3 colours, 4 sizes.",
+          lead: "Removable memory foam mattress and strong upholstery fabric.",
+          long: "An orthopaedic sofa with a removable memory foam mattress that adapts to your dog's body and relieves pressure points. Recommended for older dogs, dogs recovering from injury, and large and giant breeds. The cover is made of strong upholstery fabric that resists abrasion, scratching and heavy use. It comes off for washing, and the mattress can be taken out and washed too.",
+          feats: ["Removable 6 cm memory foam mattress", "Foam adapts to the body and eases the joints", "For senior dogs, dogs after injury, large and giant breeds", "Strong fabric — resists abrasion, scratching and heavy use", "Removable cover, washable mattress too", "Wash at 30 °C, do not iron or tumble-dry"],
+          trust: ["Washable at 30 °C", "14-day returns", "6 cm memory mattress"] },
+    de: { name: "Orthopädisches Sofa", type: "Orthopädisches Sofa mit Matratze", badge: "Memory-Schaum",
+          desc: "Sofa mit herausnehmbarer 6 cm Memory-Schaum-Matratze — 3 Farben, 4 Größen.",
+          lead: "Herausnehmbare Memory-Schaum-Matratze und robuster Polsterstoff.",
+          long: "Ein orthopädisches Sofa mit herausnehmbarer Matratze aus Memory-Schaum, die sich dem Körper des Hundes anpasst und Druckpunkte entlastet. Empfohlen für ältere Hunde, Hunde nach Verletzungen sowie große und sehr große Rassen. Der Bezug besteht aus robustem Polsterstoff, der abrieb-, kratz- und belastungsfest ist. Er lässt sich zum Waschen abnehmen, und auch die Matratze kann herausgenommen und gewaschen werden.",
+          feats: ["Herausnehmbare 6 cm Matratze aus Memory-Schaum", "Schaum passt sich dem Körper an und entlastet die Gelenke", "Für Senioren, Hunde nach Verletzungen, große und sehr große Rassen", "Robuster Stoff — abrieb-, kratz- und belastungsfest", "Abnehmbarer Bezug, Matratze ebenfalls waschbar", "Waschen bei 30 °C, nicht bügeln, nicht im Trockner trocknen"],
+          trust: ["Waschbar bei 30 °C", "14 Tage Rückgabe", "6 cm Memory-Matratze"] } },
+
+  { id: "skay", pln: 247, eur: 58, sizes: ["100 × 80", "125 × 90", "140 × 100"],
+    dims: ["100 × 80 × 24 cm", "125 × 90 × 26 cm", "140 × 100 × 26 cm"],
+    colors: [
+      { k: "szara",  hex: "#8d8f92", imgs: ["ortopedy/Szara (4).png", "ortopedy/Szara (5).png", "ortopedy/Szara (6).png", "ortopedy/Szara (10).png", "ortopedy/Szara (9).png", "ortopedy/Szara (7).png"],
+        pl: "szara", fr: "gris", en: "grey", de: "Grau" },
+      { k: "bezowa", hex: "#c9a88c", imgs: ["ortopedy/Beż.png", "ortopedy/Beż (2).png", "ortopedy/Beż (3).png", "ortopedy/Beż (4).png"],
+        pl: "beżowa", fr: "beige", en: "beige", de: "Beige" },
+      { k: "czarna", hex: "#1c1c1e", imgs: ["ortopedy/Czarna (2).png", "ortopedy/Czarna (3).png", "ortopedy/Czarna (4).png", "ortopedy/Czarna (5).png", "ortopedy/Czarna (6).png"],
+        pl: "czarna", fr: "noir", en: "black", de: "Schwarz" }
+    ],
+    pl: { name: "Kanapa Ortopedyczna Skay", type: "Kanapa ortopedyczna ze skaju", badge: "Skay",
+          desc: "Kanapa z materacem z pianki memory, obszyta mocną tkaniną skay — 3 kolory, 3 rozmiary.",
+          lead: "Mocna tkanina skay i wyjmowany materac z pianki memory.",
+          long: "Ortopedyczna kanapa obszyta mocną tkaniną obiciową skay, odporną na ścieranie i obciążenia. W środku leży wyjmowany materac z pianki memory, który dopasowuje się do ciała psa. To dobry wybór dla seniorów, psów po urazach oraz dużych i olbrzymich ras. Pokrowiec zdejmuje się do prania, a materac także można wyjąć i wyprać.",
+          feats: ["Materac z pianki memory, który dopasowuje się do ciała", "Mocna tkanina skay — odporna na ścieranie i obciążenia", "Wyjmowany materac, też do prania", "Zdejmowany pokrowiec", "Dla seniorów, psów po urazach, dużych i olbrzymich ras", "Pranie w 30 °C, nie prasować i nie suszyć w suszarce"],
+          trust: ["Pranie w 30 °C", "14 dni na zwrot", "Pianka memory"] },
+    fr: { name: "Canapé orthopédique Skay", type: "Canapé orthopédique en skaï", badge: "Skaï",
+          desc: "Canapé avec matelas à mémoire de forme, en tissu skaï résistant — 3 coloris, 3 tailles.",
+          lead: "Tissu skaï résistant et matelas amovible à mémoire de forme.",
+          long: "Un canapé orthopédique recouvert d'un tissu d'ameublement skaï résistant à l'abrasion et aux charges. À l'intérieur, un matelas amovible en mousse à mémoire de forme épouse le corps du chien. Un bon choix pour les chiens âgés, les chiens après une blessure et les grandes et très grandes races. La housse s'enlève pour le lavage, et le matelas se retire et se lave aussi.",
+          feats: ["Matelas en mousse à mémoire de forme qui épouse le corps", "Tissu skaï résistant à l'abrasion et aux charges", "Matelas amovible, lavable aussi", "Housse amovible", "Pour chiens âgés, après blessure, grandes et très grandes races", "Lavage à 30 °C, ne pas repasser ni sécher en machine"],
+          trust: ["Lavable à 30 °C", "14 jours pour retourner", "Mémoire de forme"] },
+    en: { name: "Orthopaedic sofa Skay", type: "Orthopaedic sofa in skay fabric", badge: "Skay",
+          desc: "Sofa with a memory foam mattress, covered in strong skay fabric — 3 colours, 3 sizes.",
+          lead: "Strong skay fabric and a removable memory foam mattress.",
+          long: "An orthopaedic sofa covered in strong skay upholstery fabric that resists abrasion and heavy use. Inside is a removable memory foam mattress that adapts to your dog's body. A good choice for senior dogs, dogs recovering from injury, and large and giant breeds. The cover comes off for washing, and the mattress can be taken out and washed too.",
+          feats: ["Memory foam mattress that adapts to the body", "Strong skay fabric — resists abrasion and heavy use", "Removable mattress, washable too", "Removable cover", "For senior dogs, dogs after injury, large and giant breeds", "Wash at 30 °C, do not iron or tumble-dry"],
+          trust: ["Washable at 30 °C", "14-day returns", "Memory foam"] },
+    de: { name: "Orthopädisches Sofa Skay", type: "Orthopädisches Sofa aus Skai", badge: "Skai",
+          desc: "Sofa mit Memory-Schaum-Matratze, bezogen mit robustem Skai-Stoff — 3 Farben, 3 Größen.",
+          lead: "Robuster Skai-Stoff und herausnehmbare Memory-Schaum-Matratze.",
+          long: "Ein orthopädisches Sofa mit robustem Skai-Polsterstoff, der abrieb- und belastungsfest ist. Im Inneren liegt eine herausnehmbare Matratze aus Memory-Schaum, die sich dem Körper des Hundes anpasst. Eine gute Wahl für Senioren, Hunde nach Verletzungen sowie große und sehr große Rassen. Der Bezug lässt sich zum Waschen abnehmen, und auch die Matratze kann herausgenommen und gewaschen werden.",
+          feats: ["Matratze aus Memory-Schaum, die sich dem Körper anpasst", "Robuster Skai-Stoff — abrieb- und belastungsfest", "Herausnehmbare Matratze, ebenfalls waschbar", "Abnehmbarer Bezug", "Für Senioren, Hunde nach Verletzungen, große und sehr große Rassen", "Waschen bei 30 °C, nicht bügeln, nicht im Trockner trocknen"],
+          trust: ["Waschbar bei 30 °C", "14 Tage Rückgabe", "Memory-Schaum"] } },
+
+  { id: "oponka-silver", cat: "donuts", pln: 89, eur: 21, round: true,
+    sizes: ["Ø 37", "Ø 45", "Ø 55", "Ø 65"],
+    dims:  ["Ø 37 × 14 cm", "Ø 45 × 18 cm", "Ø 55 × 20 cm", "Ø 65 × 23 cm"],
+    colors: [
+      { k: "bezowa",  hex: "#e8dfcd", imgs: ["oponki/SILVER BEŻOWA.png",  "oponki/SILVER BEŻOWA (2).png"],  pl: "beżowa",  fr: "beige",  en: "beige",  de: "Beige" },
+      { k: "szara",   hex: "#8f8c89", imgs: ["oponki/SILVER SZARA.png",   "oponki/SILVER SZARA (2).png"],   pl: "szara",   fr: "gris",   en: "grey",   de: "Grau" },
+      { k: "rozowa",  hex: "#e4b9be", imgs: ["oponki/SILVER RÓŻOWA.png",  "oponki/SILVER RÓŻOWA (2).png"],  pl: "różowa",  fr: "rose",   en: "pink",   de: "Rosa" },
+      { k: "brazowa", hex: "#6e4b37", imgs: ["oponki/SILVER BRĄZOWA.png", "oponki/SILVER BRĄZOWA (2).png"], pl: "brązowa", fr: "marron", en: "brown",  de: "Braun" },
+      { k: "ruda",    hex: "#b8693a", imgs: ["oponki/SILVER RUDA.png",    "oponki/SILVER RUDA (2).png"],    pl: "ruda",    fr: "roux",   en: "ginger", de: "Rostrot" },
+      { k: "zielona", hex: "#6c7a5a", imgs: ["oponki/SILVER ZIELONA.png", "oponki/SILVER ZIELONA (2).png"], pl: "zielona", fr: "vert",   en: "green",  de: "Grün" }
+    ],
+    pl: { name: "Oponka Silver", type: "Okrągłe legowisko dla psa i kota", badge: "Oponka",
+          desc: "Okrągła oponka z prążkowanego pluszu z wyjmowaną poduszką — 6 kolorów, 4 rozmiary.",
+          lead: "Przytulna oponka, w której można się zwinąć w kłębek.",
+          long: "Okrągłe legowisko z miękkiego, prążkowanego pluszu dla psów i kotów, które lubią spać zwinięte w kłębek. Wysoki, miękki brzeg otula pupila i daje poczucie bezpieczeństwa. W środku leży wyjmowana poduszka wypełniona miękką i sprężystą kulką silikonową, która szybko wraca do kształtu.",
+          feats: ["Wyjmowana poduszka z kulką silikonową", "Miękki, prążkowany plusz — ciepły i przyjemny w dotyku", "Wysoki brzeg — oparcie dla głowy i poczucie bezpieczeństwa", "Dla psów i kotów, które śpią zwinięte w kłębek", "4 rozmiary: od 37 do 65 cm średnicy", "Pasuje kolorystycznie do kanapy Silver"],
+          trust: ["Kulka silikonowa", "14 dni na zwrot", "Dla psa i kota"] },
+    fr: { name: "Donut Silver", type: "Panier rond pour chien et chat", badge: "Donut",
+          desc: "Panier donut rond en peluche côtelée avec coussin amovible — 6 coloris, 4 tailles.",
+          lead: "Un donut douillet pour dormir roulé en boule.",
+          long: "Un panier rond en peluche côtelée douce pour les chiens et les chats qui aiment dormir en boule. Son rebord haut et moelleux enveloppe votre compagnon et le rassure. À l'intérieur, un coussin amovible garni de billes de silicone douces et élastiques qui reprennent vite leur forme.",
+          feats: ["Coussin amovible garni de billes de silicone", "Peluche côtelée douce, chaude et agréable", "Rebord haut — appui pour la tête et sentiment de sécurité", "Pour chiens et chats qui dorment en boule", "4 tailles : de 37 à 65 cm de diamètre", "Assorti au canapé Silver"],
+          trust: ["Billes de silicone", "14 jours pour retourner", "Pour chien et chat"] },
+    en: { name: "Silver donut bed", type: "Round bed for dogs and cats", badge: "Donut",
+          desc: "Round ribbed-plush donut bed with a removable cushion — 6 colours, 4 sizes.",
+          lead: "A cosy donut for curling up in.",
+          long: "A round bed in soft ribbed plush for dogs and cats that love to sleep curled up. The high, soft rim wraps around your pet and gives a sense of security. Inside is a removable cushion filled with soft, springy silicone fibre balls that quickly regain their shape.",
+          feats: ["Removable cushion with silicone fibre filling", "Soft ribbed plush, warm and pleasant to the touch", "High rim — a headrest and a sense of security", "For dogs and cats that sleep curled up", "4 sizes: 37 to 65 cm in diameter", "Matches the Silver sofa"],
+          trust: ["Silicone fibre filling", "14-day returns", "For dogs and cats"] },
+    de: { name: "Donut Silver", type: "Rundes Bett für Hund und Katze", badge: "Donut",
+          desc: "Runder Donut aus geripptem Plüsch mit herausnehmbarem Kissen — 6 Farben, 4 Größen.",
+          lead: "Ein kuscheliger Donut zum Einrollen.",
+          long: "Ein rundes Bett aus weichem, geripptem Plüsch für Hunde und Katzen, die gern zusammengerollt schlafen. Der hohe, weiche Rand umschließt Ihren Liebling und gibt Geborgenheit. Darin liegt ein herausnehmbares Kissen mit weichen, elastischen Silikonkügelchen, die schnell wieder in Form kommen.",
+          feats: ["Herausnehmbares Kissen mit Silikonkügelchen", "Weicher, gerippter Plüsch — warm und angenehm", "Hoher Rand — Kopfstütze und Geborgenheit", "Für Hunde und Katzen, die zusammengerollt schlafen", "4 Größen: 37 bis 65 cm Durchmesser", "Passend zum Silver-Sofa"],
+          trust: ["Silikonkügelchen", "14 Tage Rückgabe", "Für Hund und Katze"] } },
+
+  toy({ id: "malpa",      img: "malpa.png",    pln: 59, eur: 14, len: "91 cm", squeak: "limbs",
+        hex: "#8a7a4f", col: { pl: "brązowa", fr: "marron", en: "brown", de: "Braun" },
+        names: { pl: "Małpka", fr: "Dodo Singe", en: "Monkey", de: "Äffchen" } }),
+  toy({ id: "zaba",       img: "zaba.png",     pln: 62, eur: 15, len: "91 cm", squeak: "limbs",
+        hex: "#9fc19a", col: { pl: "zielona", fr: "vert", en: "green", de: "Grün" },
+        names: { pl: "Żabka", fr: "Dodo Grenouille", en: "Frog", de: "Frosch" } }),
+  toy({ id: "osmiornica", img: "octopus.png",  pln: 75, eur: 18, len: "66 cm", squeak: "tentacles",
+        hex: "#5b7593", col: { pl: "niebieska", fr: "bleu", en: "blue", de: "Blau" },
+        names: { pl: "Ośmiorniczka", fr: "Dodo Pieuvre", en: "Octopus", de: "Krake" } }),
+  toy({ id: "flaming",    img: "flaming.png",  pln: 59, eur: 14,
+        hex: "#ec5fa0", col: { pl: "różowy", fr: "rose", en: "pink", de: "Pink" },
+        names: { pl: "Flaming", fr: "Dodo Flamant", en: "Flamingo", de: "Flamingo" } }),
+  toy({ id: "swinka",     img: "siwnia.png",   pln: 59, eur: 14,
+        hex: "#e9a9b8", col: { pl: "różowa", fr: "rose", en: "pink", de: "Rosa" },
+        names: { pl: "Świnka", fr: "Dodo Cochon", en: "Piggy", de: "Schweinchen" } }),
+  toy({ id: "zyrafa",     img: "zyrafa.png",   pln: 59, eur: 14,
+        hex: "#a8703f", col: { pl: "brązowa", fr: "fauve", en: "brown", de: "Braun" },
+        names: { pl: "Żyrafa", fr: "Dodo Girafe", en: "Giraffe", de: "Giraffe" } }),
+];
+
+const SIZES = [
+  { s: "65 × 50",  match: ["65 × 50"],            w: 46,  len: 45,  inner: "45 × 30",
+    pl: "do 6 kg · np. chihuahua, yorkshire, kot",          fr: "jusqu'à 6 kg · ex. chihuahua, yorkshire, chat",
+    en: "up to 6 kg · e.g. chihuahua, Yorkshire terrier, cat", de: "bis 6 kg · z. B. Chihuahua, Yorkshire Terrier, Katze" },
+  { s: "80 × 60",  match: ["80 × 60", "80 × 65"], w: 57,  len: 60,  inner: "60 × 40",
+    pl: "6–12 kg · np. jamnik, shih tzu, jack russell",     fr: "6–12 kg · ex. teckel, shih tzu, jack russell",
+    en: "6–12 kg · e.g. dachshund, shih tzu, Jack Russell", de: "6–12 kg · z. B. Dackel, Shih Tzu, Jack Russell" },
+  { s: "100 × 80", match: ["100 × 80"],           w: 71,  len: 80,  inner: "80 × 60",
+    pl: "12–25 kg · np. beagle, cocker spaniel, buldog francuski", fr: "12–25 kg · ex. beagle, cocker, bouledogue français",
+    en: "12–25 kg · e.g. beagle, cocker spaniel, French bulldog",  de: "12–25 kg · z. B. Beagle, Cocker Spaniel, Französische Bulldogge" },
+  { s: "125 × 90", match: ["125 × 90"],           w: 89,  len: 100, inner: "100 × 70",
+    pl: "25–35 kg · np. labrador, border collie",           fr: "25–35 kg · ex. labrador, border collie",
+    en: "25–35 kg · e.g. labrador, border collie",          de: "25–35 kg · z. B. Labrador, Border Collie" },
+  { s: "140 × 100", match: ["140 × 100"],         w: 100, len: 120, inner: "120 × 80",
+    pl: "powyżej 35 kg · np. owczarek, golden, berneńczyk", fr: "plus de 35 kg · ex. berger, golden, bouvier bernois",
+    en: "over 35 kg · e.g. shepherd, golden retriever, Bernese", de: "über 35 kg · z. B. Schäferhund, Golden Retriever, Berner Sennenhund" }
+];
+const modelsFor = (s, lang) => PRODUCTS.filter((p) => p.sizes.some((z) => s.match.includes(z))).map((p) => p[lang].name);
+
+const FAQ = [
+  { pl: ["Czy pokrowiec można prać w pralce?", "Tak. Pokrowiec zdejmuje się za pomocą zamka i można go prać w 30 °C. Wkład z pianki czyścimy na sucho lub odkurzaczem."],
+    fr: ["La housse est-elle lavable en machine ?", "Oui. La housse s'enlève grâce à une fermeture éclair et se lave à 30 °C. La mousse se nettoie à sec ou à l'aspirateur."],
+    en: ["Is the cover machine washable?", "Yes. The cover comes off with a zip and can be washed at 30 °C. The foam insert can be dry-cleaned or vacuumed."],
+    de: ["Ist der Bezug waschmaschinenfest?", "Ja. Der Bezug lässt sich per Reißverschluss abnehmen und bei 30 °C waschen. Den Schaumkern reinigen Sie trocken oder mit dem Staubsauger."] },
+  { pl: ["Jak długo trwa dostawa?", "Do Polski zwykle 2–4 dni robocze, do Francji 3–6 dni roboczych. Wysyłamy też do pozostałych krajów UE — termin dostawy potwierdzimy przy zamówieniu."],
+    fr: ["Quel est le délai de livraison ?", "En France généralement 3 à 6 jours ouvrés, en Pologne 2 à 4 jours ouvrés. Nous livrons aussi dans les autres pays de l'UE — le délai vous sera confirmé lors de la commande."],
+    en: ["How long does delivery take?", "Usually 2–4 working days to Poland and 3–6 working days to France. We also ship to other EU countries — we'll confirm the delivery time when you order."],
+    de: ["Wie lange dauert die Lieferung?", "Nach Polen in der Regel 2–4 Werktage, nach Frankreich 3–6 Werktage. Wir liefern auch in andere EU-Länder — die Lieferzeit bestätigen wir bei der Bestellung."] },
+  { pl: ["Czy mogę zwrócić legowisko?", "Tak, masz 14 dni na zwrot nieużywanego produktu w oryginalnym opakowaniu."],
+    fr: ["Puis-je retourner le panier ?", "Oui, vous disposez de 14 jours pour retourner un produit non utilisé dans son emballage d'origine."],
+    en: ["Can I return the bed?", "Yes, you have 14 days to return an unused product in its original packaging."],
+    de: ["Kann ich das Bett zurückgeben?", "Ja, Sie haben 14 Tage Zeit, ein unbenutztes Produkt in der Originalverpackung zurückzusenden."] },
+  { pl: ["Nie wiem, jaki rozmiar wybrać. Co zrobić?", "Skorzystaj z kalkulatora rozmiaru albo napisz do nas, podając rasę, wagę i długość psa — doradzimy najlepszy model."],
+    fr: ["Je ne sais pas quelle taille choisir. Que faire ?", "Utilisez notre calculateur de taille ou écrivez-nous en indiquant la race, le poids et la longueur de votre chien — nous vous conseillerons."],
+    en: ["I don't know which size to choose. What should I do?", "Use the size calculator or write to us with your dog's breed, weight and length — we'll recommend the best model."],
+    de: ["Ich weiß nicht, welche Größe ich wählen soll. Was tun?", "Nutzen Sie den Größenrechner oder schreiben Sie uns Rasse, Gewicht und Länge Ihres Hundes — wir beraten Sie gern."] }
+];
+
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
+const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+const LOCALE = {
+  fr: { tag: "fr-FR", currency: "EUR", key: "eur" },
+  en: { tag: "en-IE", currency: "EUR", key: "eur" },
+  de: { tag: "de-DE", currency: "EUR", key: "eur" },
+  pl: { tag: "pl-PL", currency: "PLN", key: "pln" }
+};
+const money = (p, lang) => {
+  const { tag, currency, key } = LOCALE[lang];
+  return new Intl.NumberFormat(tag, { style: "currency", currency, maximumFractionDigits: 0 }).format(p[key]);
+};
+
+const store = {
+  get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
+};
+
+const state = { lang: "pl", cardColor: {}, pd: null, cat: "beds" };
+const catOf = (p) => p.cat ?? "beds";
+
+function renderProducts(revealNow) {
+  const t = T[state.lang];
+  $("#products").innerHTML = PRODUCTS.filter((p) => catOf(p) === state.cat).map((p, i) => tplProduct(p, state.lang, t, i)).join("");
+  $("#products").setAttribute("aria-labelledby", `tab-${state.cat}`);
+  $$("#cats [data-cat]").forEach((b) => {
+    const on = b.dataset.cat === state.cat;
+    b.setAttribute("aria-selected", String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  $$("#cats [data-count]").forEach((el) => { el.textContent = PRODUCTS.filter((p) => catOf(p) === el.dataset.count).length; });
+  if (revealNow) $$("#products [data-reveal]").forEach((el) => el.classList.add("is-in"));
+}
+
+const bedSvg = (p) => `
+  <svg viewBox="0 0 300 225" aria-hidden="true">
+    <ellipse cx="150" cy="192" rx="118" ry="12" fill="#1c171818"/>
+    <path d="M30 148c0-46 55-72 120-72s120 26 120 72v18c0 12-10 18-22 18H52c-12 0-22-6-22-18z" fill="${p.base}"/>
+    <path d="M30 160c50 18 190 18 240 0" stroke="#1c171822" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+    <path d="M56 148c0-28 42-46 94-46s94 18 94 46c0 12-42 18-94 18s-94-6-94-18z" fill="${p.cushion}"/>
+    <path d="M118 120c18-6 46-6 64 0" stroke="#1c171814" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>`;
+
+const tplPerk = (p, lang) => `
+  <div class="perk">
+    <span class="perk__icon"><svg viewBox="0 0 26 26" fill="none" stroke="#ead0cb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICONS[p.i]}</svg></span>
+    <div><b>${esc(p[lang][0])}</b><span>${esc(p[lang][1])}</span></div>
+  </div>`;
+
+const photoList = (c, p) => (c.imgs
+  ? [...c.imgs, ...(p?.extra ?? [])]
+  : [`silver/${c.k}.png`, `silver/${c.k}.2.png`]
+).map((x) => (typeof x === "string" ? { src: x } : x))
+ .map((x) => ({ ...x, src: x.src.replace(/\.(png|jpe?g)$/i, ".webp") }));
+const photos = (c, p) => photoList(c, p).map((x) => encodeURI(x.src));
+
+const heightOf = (dim) => {
+  const m = dim && dim.split(" × ");
+  if (!m) return "";
+  return m.length === 3 ? m[2] : m.length === 2 && dim.startsWith("Ø") ? m[1] : "";
+};
+const single = (p) => p.colors.length === 1;
+const colorOf = (p, k) => p.colors.find((c) => c.k === k) ?? p.colors[0];
+
+const dimOf = (p, j, t) => p.dims[j] ?? t.dims_ask;
+
+const tplProductColors = (p, lang, t, i) => {
+  const d = p[lang];
+  const c = colorOf(p, state.cardColor[p.id]);
+
+  return `
+  <article class="card" data-reveal style="--i:${i}" data-card="${esc(p.id)}">
+    <button type="button" class="card__ph" data-view="${esc(p.id)}" aria-label="${esc(`${t.view}: ${d.name}`)}">
+      ${p.colors.map((x) => {
+        const on = x.k === c.k;
+        return `<img class="card__slide${on ? " is-on" : ""}" ${on ? "src" : "data-src"}="${esc(photos(x)[0])}" data-k="${esc(x.k)}"
+          alt="${on ? esc(`${d.name} — ${x[lang]}`) : ""}" ${on ? 'loading="lazy"' : ""} decoding="async">`;
+      }).join("")}
+      ${d.badge ? `<span class="badge">${esc(d.badge)}</span>` : ""}
+    </button>
+    <div class="card__body">
+      <h3><button type="button" data-view="${esc(p.id)}">${esc(d.name)}</button></h3>
+      <p class="card__desc">${esc(d.desc)}</p>
+      ${p.colors.length > 1 ? `
+      <p class="card__color">${esc(t.color)}: <b>${esc(c[lang])}</b></p>
+      <ul class="swatches" aria-label="${esc(t.colors_label)}">${p.colors.map((x) => `
+        <li><button type="button" class="sw" style="--c:${x.hex}" data-color="${esc(x.k)}" data-pid="${esc(p.id)}"
+          aria-pressed="${x.k === c.k}" aria-label="${esc(x[lang])}" title="${esc(x[lang])}"></button></li>`).join("")}
+      </ul>` : ""}
+      ${p.sizes.length
+        ? `<ul class="card__sizes" aria-label="${esc(t.sizes_label)}">${p.sizes.map((s, j) => `<li title="${esc(dimOf(p, j, t))}">${esc(s)}</li>`).join("")}</ul>`
+        : p.len ? `<ul class="card__sizes" aria-label="${esc(t.pd_len)}"><li>${esc(`${t.pd_len} ${TOY_TXT[lang].approx} ${p.len}`)}</li></ul>` : ""}
+      <div class="card__foot">
+        <span class="price">${esc(money(p, lang))}</span>
+        <button type="button" class="btn btn--sm" data-view="${esc(p.id)}">${esc(t.view)}</button>
+      </div>
+    </div>
+  </article>`;
+};
+
+const ICON_X = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg>';
+const ICON_ZOOM = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg>';
+const ICON_PREV = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"/></svg>';
+const ICON_NEXT = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg>';
+
+const tplDetail = (p, lang, t, s) => {
+  const d = p[lang];
+  const c = colorOf(p, s.color);
+  const ph = photos(c, p);
+  const meta = photoList(c, p);
+  const cur = meta[s.photo] ?? {};
+  return `
+  <button type="button" class="pd__close" data-pd-close aria-label="${esc(t.pd_close)}">${ICON_X}</button>
+  <div class="pd__inner">
+    <div class="pd__gallery"><div class="pd__stick">
+      <button type="button" class="pd__main${cur.cap ? " has-cap" : ""}" data-zoom aria-label="${esc(t.pd_zoom)}">
+        <img src="${esc(ph[s.photo])}" alt="${esc(cur.cap ? cur.cap[lang] : `${d.name} — ${c[lang]}`)}" decoding="async" style="--z:${cur.zoom ?? 1}">
+        ${d.badge ? `<span class="badge">${esc(d.badge)}</span>` : ""}
+        ${cur.cap ? `<span class="pd__cap">${esc(cur.cap[lang])}</span>` : ""}
+        <span class="pd__zoom" aria-hidden="true">${ICON_ZOOM}</span>
+      </button>
+      <ul class="pd__thumbs">${ph.map((src, n) => `
+        <li><button type="button" data-photo="${n}" aria-pressed="${n === s.photo}" aria-label="${esc(fill(t.pd_photo, { n: n + 1 }))}">
+          <img src="${esc(src)}" alt="" decoding="async" style="--z:${meta[n].zoom ?? 1}"></button></li>`).join("")}
+      </ul>
+    </div></div>
+    <div class="pd__info">
+      <div>
+        <div class="eyebrow">${esc(d.type)}</div>
+        <h2 id="pd-title"${d.name.length > 16 ? ' class="is-long"' : ""}>${esc(d.name)}${single(p) ? "" : ` <em>${esc(c[lang])}</em>`}</h2>
+        <p style="margin:10px 0 0;color:var(--muted)">${esc(d.lead)}</p>
+      </div>
+      <div class="pd__price">
+        <span class="price">${esc(money(p, lang))}</span>
+        <span class="pd__ship">${esc(t.pd_ship)}</span>
+      </div>
+      ${single(p) ? "" : `<div>
+        <span class="pd__label">${esc(t.color)}: <b>${esc(c[lang])}</b></span>
+        <ul class="swatches" aria-label="${esc(t.colors_label)}">${p.colors.map((x) => `
+          <li><button type="button" class="sw" style="--c:${x.hex}" data-pd-color="${esc(x.k)}"
+            aria-pressed="${x.k === c.k}" aria-label="${esc(x[lang])}" title="${esc(x[lang])}"></button></li>`).join("")}
+        </ul>
+      </div>`}
+      ${p.sizes.length ? `<div>
+        <span class="pd__label">${esc(t.pd_size)}: <b>${esc(p.sizes[s.size])} cm</b></span>
+        <ul class="sizepick">${p.sizes.map((z, j) => `
+          <li><button type="button" data-size="${j}" aria-pressed="${j === s.size}">
+            <b>${esc(z)}</b>${!p.dims[j] ? `<small>${esc(t.dims_ask)}</small>` : heightOf(p.dims[j]) ? `<small>${esc(t.h_label)} ${esc(heightOf(p.dims[j]))}</small>` : ""}</button></li>`).join("")}
+        </ul>
+        <p class="pd__dims">${esc(p.round ? t.pd_dims_round : t.pd_dims)}: <b>${esc(dimOf(p, s.size, t))}</b>${p.inner ? `<br>${esc(t.pd_inner)}: <b>${esc(p.inner[s.size] ?? t.dims_ask)}</b>` : ""}</p>
+      </div>` : p.len ? `<p class="pd__dims">${esc(t.pd_len)}: <b>${esc(`${TOY_TXT[lang].approx} ${p.len}`)}</b></p>` : ""}
+      <div class="pd__buy">
+        <button type="button" class="btn" data-pd-order>${esc(single(p) ? t.buy : t.pd_order)}
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+        <ul class="pd__trust">${(d.trust ?? t.pd_trust).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+      <div class="pd__tabs">
+        <details open><summary>${esc(t.pd_desc)}</summary>
+          <div class="pd__body"><p><strong>${esc(d.lead)}</strong></p><p>${esc(d.long)}</p></div></details>
+        <details open><summary>${esc(t.pd_feats)}</summary>
+          <div class="pd__body"><ul class="pd__feats">${d.feats.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div></details>
+        ${p.sizes.length ? `<details><summary>${esc(p.round ? t.pd_specs_round : t.pd_specs)}</summary>
+          <div class="pd__body"><table class="spec">
+            <thead><tr><th>${esc(t.pd_size)}</th><th>${esc(p.round ? t.pd_dims_round : t.pd_dims)}</th></tr></thead>
+            <tbody>${p.sizes.map((z, j) => `<tr class="${j === s.size ? "is-sel" : ""}"><td>${esc(z)}</td><td>${esc(dimOf(p, j, t))}${p.inner ? `<br><small>${esc(t.pd_mattress)}: ${esc(p.inner[j] ?? t.dims_ask)}</small>` : ""}</td></tr>`).join("")}</tbody>
+          </table></div></details>` : ""}
+      </div>
+    </div>
+  </div>`;
+};
+
+const tplProduct = (p, lang, t, i) => {
+  if (p.colors) return tplProductColors(p, lang, t, i);
+  const d = p[lang];
+  return `
+  <article class="card" data-reveal style="--i:${i}">
+    <div class="card__ph">
+      ${p.img ? `<img src="${esc(p.img)}" alt="${esc(d.name)}" loading="lazy" decoding="async">` : bedSvg(p)}
+      ${d.badge ? `<span class="badge">${esc(d.badge)}</span>` : ""}
+    </div>
+    <div class="card__body">
+      <h3>${esc(d.name)}</h3>
+      <p class="card__desc">${esc(d.desc)}</p>
+      <ul class="card__sizes" aria-label="${esc(t.sizes_label)}">${p.sizes.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+      <div class="card__foot">
+        <span class="price"><small>${esc(t.from)}</small>${esc(money(p, lang))}</span>
+        <a class="btn btn--sm" href="#kontakt" data-order="${esc(p.id)}">${esc(t.buy)}</a>
+      </div>
+    </div>
+  </article>`;
+};
+
+const tplBar = (s, lang) => `
+  <li class="bar" data-size="${esc(s.s)}">
+    <b>${esc(s.s)}</b>
+    <div class="bar__track"><div class="bar__fill" style="--w:${s.w}%"><span>${esc(fill(T[lang].bar_inner, { inner: s.inner }))}</span><span>${esc(s[lang])}</span></div></div>
+  </li>`;
+
+const tplFaq = (f, lang) => `<details name="faq"><summary>${esc(f[lang][0])}</summary><p>${esc(f[lang][1])}</p></details>`;
+
+function applyI18n(t) {
+  $$("[data-i18n]").forEach((el) => { const v = t[el.dataset.i18n]; if (v != null) el.textContent = v; });
+  $$("[data-i18n-attr]").forEach((el) => {
+    el.dataset.i18nAttr.split(";").forEach((pair) => {
+      const [attr, key] = pair.split(":").map((s) => s.trim());
+      if (t[key] != null) el.setAttribute(attr, t[key]);
+    });
+  });
+}
+
+function render(lang) {
+  state.lang = lang;
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.meta_title;
+
+  applyI18n(t);
+
+  const perkGroup = (hidden) => `<div class="marquee__group"${hidden ? ' aria-hidden="true"' : ""}>${[...PERKS, ...PERKS].map((p) => tplPerk(p, lang)).join("")}</div>`;
+  $("#perks").innerHTML    = `<div class="marquee__track">${perkGroup(false)}${perkGroup(true)}</div>`;
+  renderProducts(false);
+  $("#bars").innerHTML     = SIZES.map((s) => tplBar(s, lang)).join("");
+  $("#faqlist").innerHTML  = FAQ.map((f) => tplFaq(f, lang)).join("");
+
+  $$(".lang [data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  updateCalc();
+  revealObserve();
+  if (state.pd) renderDetail();
+}
+
+const io = "IntersectionObserver" in window && !reduceMotion.matches
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 })
+  : null;
+
+function revealObserve() {
+  $$("[data-reveal]:not(.is-in), .bars:not(.is-in)").forEach((el) => io ? io.observe(el) : el.classList.add("is-in"));
+}
+
+const header = $("#header");
+const onScroll = () => header.classList.toggle("is-scrolled", scrollY > 8);
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+const navLinks = $$("#nav a");
+const spy = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    navLinks.forEach((a) => {
+      if (a.hash === `#${e.target.id}`) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+$$("main section[id]").forEach((s) => spy.observe(s));
+
+const nav = $("#nav"), burger = $("#burger");
+function setMenu(open) {
+  nav.classList.toggle("is-open", open);
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", T[state.lang][open ? "menu_close" : "menu_open"]);
+  if (open) navLinks[0]?.focus({ preventScroll: true });
+}
+burger.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); burger.focus(); }
+});
+document.addEventListener("click", (e) => {
+  if (nav.classList.contains("is-open") && !nav.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+});
+matchMedia("(min-width: 901px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+
+$(".lang").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-lang]");
+  if (!btn) return;
+  store.set("tq-lang-choice", btn.dataset.lang);
+  if (btn.dataset.lang !== state.lang) render(btn.dataset.lang);
+});
+
+const calcLen = $("#calc-len"), calcStyle = $("#calc-style"), calcOut = $("#calc-out");
+
+function recommend(lengthCm, style) {
+  const needed = style === "curl" ? lengthCm * 0.75 + 10 : lengthCm + 15;
+  return SIZES.find((s) => s.len >= needed) ?? null;
+}
+
+function updateCalc() {
+  const t = T[state.lang];
+  const len = Number(calcLen.value);
+  $$(".bar").forEach((b) => b.classList.remove("is-match"));
+  if (!len || len < 15) { calcOut.textContent = t.calc_hint; return; }
+  const size = recommend(len, calcStyle.value);
+  if (!size) { calcOut.textContent = t.calc_xl; $(".bar:last-child")?.classList.add("is-match"); return; }
+  const [before, after] = t.calc_result.split("{size}");
+  const note = Object.assign(document.createElement("small"), {
+    textContent: fill(t.calc_models, { inner: size.inner, models: modelsFor(size, state.lang).join(", ") })
+  });
+  calcOut.replaceChildren(before, Object.assign(document.createElement("strong"), { textContent: `${size.s} cm` }), after ?? "", note);
+  $(`.bar[data-size="${size.s}"]`)?.classList.add("is-match");
+}
+$("#calc").addEventListener("input", updateCalc);
+$("#calc").addEventListener("submit", (e) => e.preventDefault());
+
+function selectCat(cat, focus) {
+  if (cat === state.cat) return;
+  state.cat = cat;
+  renderProducts(true);
+  if (focus) $(`#cats [data-cat="${cat}"]`).focus();
+}
+$("#cats").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cat]");
+  if (b) selectCat(b.dataset.cat);
+});
+$("#cats").addEventListener("keydown", (e) => {
+  const tabs = $$("#cats [data-cat]");
+  const i = tabs.findIndex((b) => b.dataset.cat === state.cat);
+  const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+  if (next == null) return;
+  e.preventDefault();
+  selectCat(tabs[(next + tabs.length) % tabs.length].dataset.cat, true);
+});
+
+function prefillOrder(msg) {
+  $("#f-topic").value = "order";
+  $("#f-msg").value = msg;
+  setTimeout(() => $("#f-name").focus({ preventScroll: true }), reduceMotion.matches ? 0 : 600);
+}
+
+$("#products").addEventListener("click", (e) => {
+  const sw = e.target.closest("[data-color]");
+  if (sw) {
+    const card = sw.closest(".card");
+    showCardColor(card, sw.dataset.color);
+    card.dataset.pauseUntil = String(Date.now() + 8000);
+    return;
+  }
+  const view = e.target.closest("[data-view]");
+  if (view) { openDetail(view.dataset.view, view); return; }
+
+  const btn = e.target.closest("[data-order]");
+  if (!btn) return;
+  const p = PRODUCTS.find((x) => x.id === btn.dataset.order);
+  if (!p) return;
+  prefillOrder(fill(T[state.lang].order_msg, { name: p[state.lang].name }));
+});
+
+const loadSlide = (img) => { if (img && img.dataset.src) { img.src = img.dataset.src; img.removeAttribute("data-src"); } };
+
+function showCardColor(card, k) {
+  const p = PRODUCTS.find((x) => x.id === card.dataset.card);
+  const c = colorOf(p, k);
+  const lang = state.lang;
+  state.cardColor[p.id] = c.k;
+  const slides = $$(".card__slide", card);
+  slides.forEach((img) => {
+    const on = img.dataset.k === c.k;
+    if (on) loadSlide(img);
+    img.classList.toggle("is-on", on);
+    img.alt = on ? `${p[lang].name} — ${c[lang]}` : "";
+  });
+
+  const idx = slides.findIndex((img) => img.dataset.k === c.k);
+  loadSlide(slides[(idx + 1) % slides.length]);
+  $(".card__color b", card).textContent = c[lang];
+  $$("[data-color]", card).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.color === c.k)));
+}
+
+const SLIDE_MS = 2600;
+const visibleCards = new Set();
+const cardIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) { visibleCards.delete(e.target); return; }
+    visibleCards.add(e.target);
+    const slides = $$(".card__slide", e.target);
+    loadSlide(slides[(slides.findIndex((s) => s.classList.contains("is-on")) + 1) % slides.length]);
+  });
+}, { threshold: 0.3 });
+new MutationObserver(() => {
+  visibleCards.clear();
+  cardIO.disconnect();
+  $$("#products [data-card]").forEach((c) => cardIO.observe(c));
+}).observe($("#products"), { childList: true });
+$$("#products [data-card]").forEach((c) => cardIO.observe(c));
+
+setInterval(() => {
+  if (reduceMotion.matches || document.hidden || state.pd) return;
+  visibleCards.forEach((card) => {
+    if (Number(card.dataset.pauseUntil || 0) > Date.now()) return;
+    if (card.querySelector(":focus-visible")) return;
+    const p = PRODUCTS.find((x) => x.id === card.dataset.card);
+    const i = p.colors.findIndex((c) => c.k === colorOf(p, state.cardColor[p.id]).k);
+    showCardColor(card, p.colors[(i + 1) % p.colors.length].k);
+  });
+}, SLIDE_MS);
+
+const pd = $("#pd");
+let pdOpener = null;
+
+function renderDetail() {
+  const p = PRODUCTS.find((x) => x.id === state.pd.id);
+  const t = T[state.lang];
+  const focusKey = document.activeElement?.closest?.("#pd [data-photo], #pd [data-pd-color], #pd [data-size]");
+  const keep = focusKey && ["photo", "pdColor", "size"].map((k) => [k, focusKey.dataset[k]]).find(([, v]) => v != null);
+  const openTabs = $$("details", pd).map((d) => d.open);
+  pd.innerHTML = tplDetail(p, state.lang, t, state.pd);
+  if (openTabs.length) $$("details", pd).forEach((d, n) => { d.open = openTabs[n]; });
+  if (keep) {
+    const attr = keep[0] === "pdColor" ? "data-pd-color" : `data-${keep[0]}`;
+    $(`[${attr}="${keep[1]}"]`, pd)?.focus();
+  }
+}
+
+function openDetail(id, opener) {
+  const p = PRODUCTS.find((x) => x.id === id);
+  if (!p) return;
+  pdOpener = opener;
+  state.pd = { id, color: colorOf(p, state.cardColor[id]).k, size: 1, photo: 0 };
+  pd.innerHTML = "";
+  renderDetail();
+  pd.showModal();
+  pd.scrollTop = 0;
+  $(".pd__close", pd).focus();
+}
+
+function closeDetail() { pd.close(); }
+
+pd.addEventListener("close", () => {
+  if (state.pd) {
+    state.cardColor[state.pd.id] = state.pd.color;
+    state.pd = null;
+    renderProducts(true);
+  }
+  const card = pdOpener && $(`#products [data-view="${pdOpener.dataset.view}"]`);
+  card?.focus({ preventScroll: true });
+});
+
+const lb = $("#lb");
+
+function lbPhotos() {
+  const p = PRODUCTS.find((x) => x.id === state.pd.id);
+  const c = colorOf(p, state.pd.color);
+  return { p, c, ph: photos(c, p), meta: photoList(c, p) };
+}
+
+function openLightbox() {
+  const { p, c, ph } = lbPhotos();
+  const t = T[state.lang];
+  const d = p[state.lang];
+  const many = ph.length > 1;
+  lb.setAttribute("aria-label", `${d.name} — ${c[state.lang]}`);
+  lb.innerHTML = `
+    <figure class="lb__fig" data-lb-bg>
+      <span class="lb__count" aria-live="polite"></span>
+      <p class="lb__title">${esc(d.name)}${single(p) ? "" : ` <em>${esc(c[state.lang])}</em>`}</p>
+      <button type="button" class="lb__btn lb__close" data-lb-close aria-label="${esc(t.pd_close)}">${ICON_X}</button>
+      ${many ? `<button type="button" class="lb__btn lb__prev" data-lb-step="-1" aria-label="${esc(t.pd_prev)}">${ICON_PREV}</button>
+                <button type="button" class="lb__btn lb__next" data-lb-step="1" aria-label="${esc(t.pd_next)}">${ICON_NEXT}</button>` : ""}
+      <img alt="${esc(`${d.name} — ${c[state.lang]}`)}" decoding="async">
+      <p class="lb__cap" hidden></p>
+    </figure>
+    ${many ? `<ul class="lb__thumbs">${ph.map((src, n) => `
+      <li><button type="button" data-lb-go="${n}" aria-label="${esc(fill(t.pd_photo, { n: n + 1 }))}"><img src="${esc(src)}" alt="" decoding="async" style="--z:${lbPhotos().meta[n].zoom ?? 1}"></button></li>`).join("")}
+    </ul>` : ""}`;
+  showLightboxPhoto();
+  lb.showModal();
+  $(".lb__close", lb).focus();
+}
+
+function showLightboxPhoto() {
+  const { ph, meta } = lbPhotos();
+  const n = state.pd.photo;
+  const img = $(".lb__fig img", lb);
+  img.src = ph[n];
+  img.style.setProperty("--z", meta[n].zoom ?? 1);
+  const cap = $(".lb__cap", lb);
+  cap.hidden = !meta[n].cap;
+  cap.textContent = meta[n].cap ? meta[n].cap[state.lang] : "";
+  img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
+  $(".lb__count", lb).innerHTML = `<b>${n + 1}</b>/ ${ph.length}`;
+  $$("[data-lb-go]", lb).forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.lbGo) === n)));
+  $(`[data-lb-go="${n}"]`, lb)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+
+function stepLightbox(dir) {
+  const { ph } = lbPhotos();
+  state.pd.photo = (state.pd.photo + dir + ph.length) % ph.length;
+  showLightboxPhoto();
+}
+
+lb.addEventListener("click", (e) => {
+  if (e.target.closest("[data-lb-close]") || e.target === lb || e.target.hasAttribute?.("data-lb-bg")) { lb.close(); return; }
+  const st = e.target.closest("[data-lb-step]");
+  if (st) { stepLightbox(Number(st.dataset.lbStep)); return; }
+  const go = e.target.closest("[data-lb-go]");
+  if (go) { state.pd.photo = Number(go.dataset.lbGo); showLightboxPhoto(); }
+});
+lb.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft")  { e.preventDefault(); stepLightbox(-1); }
+  if (e.key === "ArrowRight") { e.preventDefault(); stepLightbox(1); }
+});
+let swipeX = null;
+lb.addEventListener("pointerdown", (e) => { swipeX = e.clientX; });
+lb.addEventListener("pointerup", (e) => {
+  if (swipeX == null) return;
+  const dx = e.clientX - swipeX; swipeX = null;
+  if (Math.abs(dx) > 50 && e.pointerType !== "mouse") stepLightbox(dx < 0 ? 1 : -1);
+});
+
+lb.addEventListener("close", () => {
+  if (!state.pd) return;
+  renderDetail();
+  $(".pd__main", pd)?.focus({ preventScroll: true });
+});
+
+pd.addEventListener("click", (e) => {
+  if (e.target === pd) { closeDetail(); return; }
+  if (e.target.closest("[data-pd-close]")) { closeDetail(); return; }
+  if (e.target.closest("[data-zoom]")) { openLightbox(); return; }
+  const s = state.pd;
+  const ph = e.target.closest("[data-photo]");
+  if (ph) { s.photo = Number(ph.dataset.photo); renderDetail(); return; }
+  const col = e.target.closest("[data-pd-color]");
+  if (col) { s.color = col.dataset.pdColor; s.photo = 0; renderDetail(); return; }
+  const sz = e.target.closest("[data-size]");
+  if (sz) { s.size = Number(sz.dataset.size); renderDetail(); return; }
+  if (e.target.closest("[data-pd-order]")) {
+    const p = PRODUCTS.find((x) => x.id === s.id);
+    const t = T[state.lang];
+    const c = colorOf(p, s.color);
+    const msg = p.cat === "toys"
+      ? fill(t.order_toy, { name: p[state.lang].name })
+      : fill(t.order_msg, { name: fill(t.order_var, { name: p[state.lang].name, color: c[state.lang] }) }) + `${p.sizes[s.size]} (${dimOf(p, s.size, t)})`;
+    closeDetail();
+    prefillOrder(msg);
+    $("#kontakt").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth" });
+  }
+});
+
+const ENDPOINT = "";
+const form = $("#form"), okBox = $("#ok");
+
+function validateField(el) {
+  const t = T[state.lang];
+  const err = $(`#${el.id}-err`);
+  let msg = "";
+  if (el.validity.valueMissing) msg = t.e_required;
+  else if (el.validity.typeMismatch) msg = t.e_email;
+  else if (el.validity.tooShort || (el.minLength > 0 && el.value.trim().length < el.minLength)) msg = t.e_short;
+  el.setAttribute("aria-invalid", String(Boolean(msg)));
+  if (err) err.textContent = msg;
+  return !msg;
+}
+
+const fields = $$("[required]", form);
+fields.forEach((el) => {
+  el.addEventListener("blur", () => validateField(el));
+  el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") validateField(el); });
+});
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const invalid = fields.filter((el) => !validateField(el));
+  if (invalid.length) { invalid[0].focus(); return; }
+  if (form.website.value) return;
+
+  const btn = $('button[type="submit"]', form);
+  const t = T[state.lang];
+  btn.setAttribute("aria-busy", "true");
+  btn.textContent = t.f_sending;
+  const topic = $("#f-topic");
+  const mail = () => {
+    const body = `${$("#f-msg").value}\n\n${$("#f-name").value}\n${$("#f-mail").value}`;
+    const subject = `Tranquilune — ${topic.options[topic.selectedIndex].text}`;
+    location.href = `mailto:kontakt@tranquilune.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  try {
+    if (ENDPOINT) {
+      const res = await fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(res.statusText);
+    } else {
+      mail();
+    }
+    form.reset();
+    fields.forEach((el) => el.removeAttribute("aria-invalid"));
+    okBox.hidden = false;
+  } catch {
+    mail();
+  } finally {
+    btn.removeAttribute("aria-busy");
+    btn.textContent = T[state.lang].f_send;
+  }
+});
+
+$("#year").textContent = new Date().getFullYear();
+
+const LANGS = ["fr", "en", "de", "pl"];
+const TZ_LANG = {
+  "Europe/Paris": "fr", "Europe/Monaco": "fr",
+  "Europe/Warsaw": "pl",
+  "Europe/Berlin": "de", "Europe/Busingen": "de", "Europe/Vienna": "de",
+  "Europe/London": "en", "Europe/Dublin": "en"
+};
+function detectLang() {
+  const chosen = store.get("tq-lang-choice", "");
+  if (LANGS.includes(chosen)) return chosen;
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (TZ_LANG[tz]) return TZ_LANG[tz];
+  } catch {}
+  for (const l of navigator.languages?.length ? navigator.languages : [navigator.language || ""]) {
+    const code = String(l).slice(0, 2).toLowerCase();
+    if (LANGS.includes(code)) return code;
+  }
+  return "fr";
+}
+render(detectLang());
+</script>
+</body>
+</html>
