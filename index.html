@@ -9,7 +9,18 @@
 <meta property="og:title" content="Tranquilune — legowiska dla psów">
 <meta property="og:description" content="Spokojny sen Twojego psa zaczyna się tutaj.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=1200&q=80">
+<meta property="og:url" content="https://tranquilune.fr/">
+<meta property="og:image" content="https://tranquilune.fr/zdjecia/podglad-linku.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tranquilune — owczarek belgijski">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:secure_url" content="https://tranquilune.fr/zdjecia/podglad-linku.jpg">
+<meta property="og:site_name" content="Tranquilune">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tranquilune — legowiska dla psów">
+<meta name="twitter:description" content="Spokojny sen Twojego psa zaczyna się tutaj.">
+<meta name="twitter:image" content="https://tranquilune.fr/zdjecia/podglad-linku.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M21 4a12 12 0 1 0 7 21A10 10 0 0 1 21 4z' fill='%23c48b91'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="zdjecia/hero-owczarek.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -149,9 +160,47 @@
   .nav a[aria-current="true"] { color: var(--ink); }
   .nav a[aria-current="true"]::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--rose); }
 
-  .lang { display: flex; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
-  .lang button { min-width: 46px; min-height: 36px; border: 0; border-radius: 999px; background: none; font-weight: 700; font-size: 13px; letter-spacing: .04em; cursor: pointer; color: var(--muted); transition: background .2s, color .2s; }
-  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+  .lang { position: relative; flex: none; }
+  .lang__toggle {
+    display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px 0 12px;
+    border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
+    background: color-mix(in srgb, var(--paper) 70%, transparent); color: var(--ink);
+    font: 700 13px/1 var(--sans); letter-spacing: .08em;
+    transition: background .2s, border-color .2s, box-shadow .25s var(--ease);
+  }
+  .lang__toggle:hover { background: var(--paper); border-color: color-mix(in srgb, var(--ink) 22%, transparent); }
+  .lang.is-open .lang__toggle { background: var(--paper); border-color: color-mix(in srgb, var(--ink) 22%, transparent); box-shadow: 0 6px 18px -10px #1c171860; }
+  .lang__toggle:focus-visible, .lang__menu button:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+  .lang__globe { width: 17px; height: 17px; flex: none; color: var(--rose-ink); }
+  .lang__chev { width: 10px; height: 10px; flex: none; color: var(--muted); transition: transform .3s var(--ease); }
+  .lang.is-open .lang__chev { transform: rotate(180deg); }
+
+  .lang__menu {
+    position: absolute; top: calc(100% + 10px); right: 0; z-index: 60;
+    display: flex; gap: 4px; padding: 6px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+    opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.97); transform-origin: top right;
+    transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s .22s;
+  }
+  .lang.is-open .lang__menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .lang__menu button {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 76px; padding: 10px 12px 9px;
+    border: 0; border-radius: 13px; background: none; color: var(--ink); cursor: pointer; font-family: var(--sans);
+    opacity: 0; transform: translateY(-4px);
+    transition: background .2s, color .2s, opacity .25s var(--ease), transform .25s var(--ease);
+  }
+  .lang.is-open .lang__menu button { opacity: 1; transform: none; }
+  .lang.is-open .lang__menu button:nth-child(2) { transition-delay: 0s, 0s, .03s, .03s; }
+  .lang.is-open .lang__menu button:nth-child(3) { transition-delay: 0s, 0s, .06s, .06s; }
+  .lang.is-open .lang__menu button:nth-child(4) { transition-delay: 0s, 0s, .09s, .09s; }
+  .lang__menu b { font-size: 14px; font-weight: 700; letter-spacing: .08em; }
+  .lang__menu span { font-size: 11.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .lang__menu button:hover { background: var(--sand); }
+  .lang__menu button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+  .lang__menu button[aria-pressed="true"] span { color: color-mix(in srgb, var(--cream) 70%, transparent); }
+  @media (prefers-reduced-motion: reduce) {
+    .lang__menu, .lang__menu button, .lang__chev { transition: none; }
+  }
 
   .burger { display: none; width: 46px; height: 46px; border: 0; border-radius: 50%; background: none; cursor: pointer; place-items: center; }
   .burger span, .burger span::before, .burger span::after { display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .3s var(--ease), opacity .2s; }
@@ -178,17 +227,19 @@
   }
 
   @media (max-width: 480px) {
-    .lang { padding: 3px; }
-    .lang button { min-width: 36px; min-height: 34px; font-size: 12px; letter-spacing: .02em; }
-
     .site-header .wrap { gap: 8px; padding-inline: 14px; }
     .logo { font-size: 23px; gap: 7px; }
-    .lang button { min-width: 31px; min-height: 32px; font-size: 11.5px; letter-spacing: 0; }
+    .lang__toggle { height: 38px; gap: 6px; padding: 0 11px 0 10px; font-size: 12px; letter-spacing: .05em; }
+    .lang__globe { width: 15px; height: 15px; }
+    .lang__menu { right: -48px; }
+    .lang__menu button { min-width: 64px; padding: 9px 8px 8px; }
     .burger { width: 40px; height: 40px; flex: none; }
   }
   @media (max-width: 380px) {
     .logo { font-size: 20px; gap: 6px; }
-    .lang button { min-width: 27px; }
+    .lang__toggle { padding: 0 9px; }
+    .lang__chev { display: none; }
+    .lang__menu button { min-width: 58px; }
   }
 
   .hero {
@@ -685,11 +736,18 @@
       <a href="#kontakt"  data-i18n="nav_contact">Kontakt</a>
     </nav>
 
-    <div class="lang" role="group" aria-label="Langue / Language / Sprache / Język">
-      <button type="button" data-lang="fr" aria-pressed="true"  lang="fr">FR</button>
-      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
-      <button type="button" data-lang="de" aria-pressed="false" lang="de">DE</button>
-      <button type="button" data-lang="pl" aria-pressed="false" lang="pl">PL</button>
+    <div class="lang" id="lang">
+      <button class="lang__toggle" id="lang-toggle" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Langue / Language / Sprache / Język">
+        <svg class="lang__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.6 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.6-3.9-9.2s1.3-6.6 3.9-9.2z"/></svg>
+        <span class="lang__current">PL</span>
+        <svg class="lang__chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.8 5 6.6l3-2.8"/></svg>
+      </button>
+      <div class="lang__menu" id="lang-menu" role="group" aria-label="Langue / Language / Sprache / Język">
+        <button type="button" data-lang="fr" aria-pressed="false" lang="fr"><b>FR</b><span>Français</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en"><b>EN</b><span>English</span></button>
+        <button type="button" data-lang="de" aria-pressed="false" lang="de"><b>DE</b><span>Deutsch</span></button>
+        <button type="button" data-lang="pl" aria-pressed="false" lang="pl"><b>PL</b><span>Polski</span></button>
+      </div>
     </div>
 
     <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Otwórz menu" data-i18n-attr="aria-label:menu_open">
@@ -963,7 +1021,7 @@ const T = {
     pd_size: "Taille", pd_dims: "Dimensions extérieures", pd_ship: "Expédition sous 48 h", pd_order: "Commander cette version", pd_ask: "Poser une question",
     pd_desc: "Description", pd_feats: "Points forts", pd_specs: "Dimensions (l × L × h)", pd_trust: ["Lavable à 30 °C", "14 jours pour retourner", "Pour chien et chat"],
     order_var: "{name}, coloris : {color}", pd_inner: "Matelas (dimensions intérieures)", pd_mattress: "matelas",
-    cats_label: "Catégories", cat_beds: "Paniers", cat_donuts: "Donuts", cat_toys: "Dodo",
+    cats_label: "Catégories", cat_beds: "Paniers", cat_donuts: "Donuts", cat_toys: "DouDou",
     pd_len: "Longueur", pd_dims_round: "Dimensions (diamètre × haut.)", pd_specs_round: "Dimensions (diamètre × haut.)",
     order_toy: "Bonjour, je souhaite commander le doudou « {name} ».", dims_ask: "sur demande", h_label: "haut.",
     meta_title: "Tranquilune — paniers pour chiens",
@@ -1167,27 +1225,26 @@ const PRODUCTS = [
       { k: "szara",     hex: "#8f8c89", pl: "szara",     fr: "gris",        en: "grey",  de: "Grau" },
       { k: "rozowa",    hex: "#e4b9be", pl: "różowa",    fr: "rose",        en: "pink",  de: "Rosa" },
       { k: "brazowa",   hex: "#6e4b37", pl: "brązowa",   fr: "marron",      en: "brown", de: "Braun" },
-      { k: "ruda",      hex: "#b8693a", pl: "ruda",      fr: "roux",        en: "ginger", de: "Rostrot" },
       { k: "zielona",   hex: "#6c7a5a", pl: "zielona",   fr: "vert",        en: "green", de: "Grün" },
       { k: "granatowa", hex: "#283350", pl: "granatowa", fr: "bleu marine", en: "navy",  de: "Marineblau" }
     ],
     pl: { name: "Silver", type: "Kanapa dla psa i kota", badge: "Nowość",
-          desc: "Miękka kanapa z prążkowanego pluszu z wysokimi bokami — w 7 kolorach i 5 rozmiarach.",
+          desc: "Miękka kanapa z prążkowanego pluszu z wysokimi bokami — w 6 kolorach i 5 rozmiarach.",
           lead: "Miękka, wygodna i w pełni rozbieralna do prania.",
           long: "Przytulna kanapa na codzienny odpoczynek, uszyta z miękkiego, prążkowanego pluszu, który jest przyjemny w dotyku i dobrze trzyma ciepło. Podwyższone boki stanowią wygodne oparcie dla głowy, a wypełnienie dopasowuje się do kształtu ciała pupila. Pokrowce zdejmuje się dzięki zamkom i pierze w pralce, więc legowisko zawsze pozostaje świeże.",
           feats: ["W pełni rozbieralna — pokrowce na zamek, pranie w 30 °C", "Miękki, prążkowany plusz, ciepły i przyjemny w dotyku", "Podwyższone boki — oparcie dla głowy i poczucie bezpieczeństwa", "Wypełnienie dopasowuje się do ciała i daje podparcie", "Dla psa i dla kota", "Mocne szwy i trwałe materiały", "Lekka — łatwo przenieść do innego pokoju", "Elegancki wygląd, który pasuje do każdego wnętrza"] },
     fr: { name: "Silver", type: "Canapé pour chien et chat", badge: "Nouveau",
-          desc: "Canapé en peluche côtelée douce à rebords hauts — 7 coloris et 5 tailles.",
+          desc: "Canapé en peluche côtelée douce à rebords hauts — 6 coloris et 5 tailles.",
           lead: "Doux, confortable et entièrement déhoussable.",
           long: "Un canapé douillet pour le repos de tous les jours, en peluche côtelée douce au toucher qui garde bien la chaleur. Les rebords surélevés offrent un appui confortable pour la tête et le garnissage épouse la forme du corps de votre compagnon. Les housses s'enlèvent grâce aux fermetures éclair et passent en machine : le panier reste toujours frais.",
           feats: ["Entièrement déhoussable — housses zippées, lavage à 30 °C", "Peluche côtelée douce, chaude et agréable au toucher", "Rebords surélevés — appui pour la tête et sentiment de sécurité", "Garnissage qui épouse le corps et offre du soutien", "Pour chien et pour chat", "Coutures solides et matières durables", "Léger — facile à déplacer d'une pièce à l'autre", "Look élégant qui s'accorde à tout intérieur"] },
     en: { name: "Silver", type: "Sofa for dogs and cats", badge: "New",
-          desc: "Soft ribbed-plush sofa with high sides — in 7 colours and 5 sizes.",
+          desc: "Soft ribbed-plush sofa with high sides — in 6 colours and 5 sizes.",
           lead: "Soft, comfortable and fully removable for washing.",
           long: "A cosy sofa for everyday rest, made of soft ribbed plush that is pleasant to the touch and keeps the warmth in. The raised sides make a comfortable headrest, and the filling adapts to your pet's body shape. The covers come off with zips and go in the washing machine, so the bed always stays fresh.",
           feats: ["Fully removable — zipped covers, washable at 30 °C", "Soft ribbed plush, warm and pleasant to the touch", "Raised sides — a headrest and a sense of security", "Filling adapts to the body and gives support", "For dogs and for cats", "Strong seams and durable materials", "Lightweight — easy to move to another room", "Elegant look that suits any interior"] },
     de: { name: "Silver", type: "Sofa für Hund und Katze", badge: "Neu",
-          desc: "Weiches Sofa aus geripptem Plüsch mit hohen Rändern — in 7 Farben und 5 Größen.",
+          desc: "Weiches Sofa aus geripptem Plüsch mit hohen Rändern — in 6 Farben und 5 Größen.",
           lead: "Weich, bequem und komplett abziehbar zum Waschen.",
           long: "Ein gemütliches Sofa für die tägliche Ruhe aus weichem, geripptem Plüsch, der sich angenehm anfühlt und die Wärme hält. Die erhöhten Ränder sind eine bequeme Kopfstütze, und die Füllung passt sich der Körperform Ihres Lieblings an. Die Bezüge lassen sich per Reißverschluss abnehmen und in der Maschine waschen — so bleibt das Bett immer frisch.",
           feats: ["Komplett abziehbar — Bezüge mit Reißverschluss, waschbar bei 30 °C", "Weicher, gerippter Plüsch, warm und angenehm", "Erhöhte Ränder — Kopfstütze und Geborgenheit", "Füllung passt sich dem Körper an und stützt", "Für Hund und Katze", "Stabile Nähte und langlebige Materialien", "Leicht — einfach in einen anderen Raum zu tragen", "Elegante Optik, die zu jedem Interieur passt"] } },
@@ -1311,50 +1368,49 @@ const PRODUCTS = [
       { k: "szara",   hex: "#8f8c89", imgs: ["oponki/SILVER SZARA.png",   "oponki/SILVER SZARA (2).png"],   pl: "szara",   fr: "gris",   en: "grey",   de: "Grau" },
       { k: "rozowa",  hex: "#e4b9be", imgs: ["oponki/SILVER RÓŻOWA.png",  "oponki/SILVER RÓŻOWA (2).png"],  pl: "różowa",  fr: "rose",   en: "pink",   de: "Rosa" },
       { k: "brazowa", hex: "#6e4b37", imgs: ["oponki/SILVER BRĄZOWA.png", "oponki/SILVER BRĄZOWA (2).png"], pl: "brązowa", fr: "marron", en: "brown",  de: "Braun" },
-      { k: "ruda",    hex: "#b8693a", imgs: ["oponki/SILVER RUDA.png",    "oponki/SILVER RUDA (2).png"],    pl: "ruda",    fr: "roux",   en: "ginger", de: "Rostrot" },
       { k: "zielona", hex: "#6c7a5a", imgs: ["oponki/SILVER ZIELONA.png", "oponki/SILVER ZIELONA (2).png"], pl: "zielona", fr: "vert",   en: "green",  de: "Grün" }
     ],
     pl: { name: "Oponka Silver", type: "Okrągłe legowisko dla psa i kota", badge: "Oponka",
-          desc: "Okrągła oponka z prążkowanego pluszu z wyjmowaną poduszką — 6 kolorów, 4 rozmiary.",
+          desc: "Okrągła oponka z prążkowanego pluszu z wyjmowaną poduszką — 5 kolorów, 4 rozmiary.",
           lead: "Przytulna oponka, w której można się zwinąć w kłębek.",
           long: "Okrągłe legowisko z miękkiego, prążkowanego pluszu dla psów i kotów, które lubią spać zwinięte w kłębek. Wysoki, miękki brzeg otula pupila i daje poczucie bezpieczeństwa. W środku leży wyjmowana poduszka wypełniona miękką i sprężystą kulką silikonową, która szybko wraca do kształtu.",
           feats: ["Wyjmowana poduszka z kulką silikonową", "Miękki, prążkowany plusz — ciepły i przyjemny w dotyku", "Wysoki brzeg — oparcie dla głowy i poczucie bezpieczeństwa", "Dla psów i kotów, które śpią zwinięte w kłębek", "4 rozmiary: od 37 do 65 cm średnicy", "Pasuje kolorystycznie do kanapy Silver"],
           trust: ["Kulka silikonowa", "14 dni na zwrot", "Dla psa i kota"] },
     fr: { name: "Donut Silver", type: "Panier rond pour chien et chat", badge: "Donut",
-          desc: "Panier donut rond en peluche côtelée avec coussin amovible — 6 coloris, 4 tailles.",
+          desc: "Panier donut rond en peluche côtelée avec coussin amovible — 5 coloris, 4 tailles.",
           lead: "Un donut douillet pour dormir roulé en boule.",
           long: "Un panier rond en peluche côtelée douce pour les chiens et les chats qui aiment dormir en boule. Son rebord haut et moelleux enveloppe votre compagnon et le rassure. À l'intérieur, un coussin amovible garni de billes de silicone douces et élastiques qui reprennent vite leur forme.",
           feats: ["Coussin amovible garni de billes de silicone", "Peluche côtelée douce, chaude et agréable", "Rebord haut — appui pour la tête et sentiment de sécurité", "Pour chiens et chats qui dorment en boule", "4 tailles : de 37 à 65 cm de diamètre", "Assorti au canapé Silver"],
           trust: ["Billes de silicone", "14 jours pour retourner", "Pour chien et chat"] },
     en: { name: "Silver donut bed", type: "Round bed for dogs and cats", badge: "Donut",
-          desc: "Round ribbed-plush donut bed with a removable cushion — 6 colours, 4 sizes.",
+          desc: "Round ribbed-plush donut bed with a removable cushion — 5 colours, 4 sizes.",
           lead: "A cosy donut for curling up in.",
           long: "A round bed in soft ribbed plush for dogs and cats that love to sleep curled up. The high, soft rim wraps around your pet and gives a sense of security. Inside is a removable cushion filled with soft, springy silicone fibre balls that quickly regain their shape.",
           feats: ["Removable cushion with silicone fibre filling", "Soft ribbed plush, warm and pleasant to the touch", "High rim — a headrest and a sense of security", "For dogs and cats that sleep curled up", "4 sizes: 37 to 65 cm in diameter", "Matches the Silver sofa"],
           trust: ["Silicone fibre filling", "14-day returns", "For dogs and cats"] },
     de: { name: "Donut Silver", type: "Rundes Bett für Hund und Katze", badge: "Donut",
-          desc: "Runder Donut aus geripptem Plüsch mit herausnehmbarem Kissen — 6 Farben, 4 Größen.",
+          desc: "Runder Donut aus geripptem Plüsch mit herausnehmbarem Kissen — 5 Farben, 4 Größen.",
           lead: "Ein kuscheliger Donut zum Einrollen.",
           long: "Ein rundes Bett aus weichem, geripptem Plüsch für Hunde und Katzen, die gern zusammengerollt schlafen. Der hohe, weiche Rand umschließt Ihren Liebling und gibt Geborgenheit. Darin liegt ein herausnehmbares Kissen mit weichen, elastischen Silikonkügelchen, die schnell wieder in Form kommen.",
           feats: ["Herausnehmbares Kissen mit Silikonkügelchen", "Weicher, gerippter Plüsch — warm und angenehm", "Hoher Rand — Kopfstütze und Geborgenheit", "Für Hunde und Katzen, die zusammengerollt schlafen", "4 Größen: 37 bis 65 cm Durchmesser", "Passend zum Silver-Sofa"],
           trust: ["Silikonkügelchen", "14 Tage Rückgabe", "Für Hund und Katze"] } },
 
-  toy({ id: "malpa",      img: "malpa.png",    pln: 59, eur: 14, len: "91 cm", squeak: "limbs",
+  toy({ id: "malpa",      img: "malpa.png",    pln: 85, eur: 20, len: "91 cm", squeak: "limbs",
         hex: "#8a7a4f", col: { pl: "brązowa", fr: "marron", en: "brown", de: "Braun" },
         names: { pl: "Małpka", fr: "Dodo Singe", en: "Monkey", de: "Äffchen" } }),
-  toy({ id: "zaba",       img: "zaba.png",     pln: 62, eur: 15, len: "91 cm", squeak: "limbs",
+  toy({ id: "zaba",       img: "zaba.png",     pln: 85, eur: 20, len: "91 cm", squeak: "limbs",
         hex: "#9fc19a", col: { pl: "zielona", fr: "vert", en: "green", de: "Grün" },
         names: { pl: "Żabka", fr: "Dodo Grenouille", en: "Frog", de: "Frosch" } }),
-  toy({ id: "osmiornica", img: "octopus.png",  pln: 75, eur: 18, len: "66 cm", squeak: "tentacles",
+  toy({ id: "osmiornica", img: "octopus.png",  pln: 85, eur: 20, len: "66 cm", squeak: "tentacles",
         hex: "#5b7593", col: { pl: "niebieska", fr: "bleu", en: "blue", de: "Blau" },
         names: { pl: "Ośmiorniczka", fr: "Dodo Pieuvre", en: "Octopus", de: "Krake" } }),
-  toy({ id: "flaming",    img: "flaming.png",  pln: 59, eur: 14,
+  toy({ id: "flaming",    img: "flaming.png",  pln: 85, eur: 20,
         hex: "#ec5fa0", col: { pl: "różowy", fr: "rose", en: "pink", de: "Pink" },
         names: { pl: "Flaming", fr: "Dodo Flamant", en: "Flamingo", de: "Flamingo" } }),
-  toy({ id: "swinka",     img: "siwnia.png",   pln: 59, eur: 14,
+  toy({ id: "swinka",     img: "siwnia.png",   pln: 85, eur: 20,
         hex: "#e9a9b8", col: { pl: "różowa", fr: "rose", en: "pink", de: "Rosa" },
         names: { pl: "Świnka", fr: "Dodo Cochon", en: "Piggy", de: "Schweinchen" } }),
-  toy({ id: "zyrafa",     img: "zyrafa.png",   pln: 59, eur: 14,
+  toy({ id: "zyrafa",     img: "zyrafa.png",   pln: 85, eur: 20,
         hex: "#a8703f", col: { pl: "brązowa", fr: "fauve", en: "brown", de: "Braun" },
         names: { pl: "Żyrafa", fr: "Dodo Girafe", en: "Giraffe", de: "Giraffe" } }),
 ];
@@ -1370,11 +1426,11 @@ const SIZES = [
     pl: "12–25 kg · np. beagle, cocker spaniel, buldog francuski", fr: "12–25 kg · ex. beagle, cocker, bouledogue français",
     en: "12–25 kg · e.g. beagle, cocker spaniel, French bulldog",  de: "12–25 kg · z. B. Beagle, Cocker Spaniel, Französische Bulldogge" },
   { s: "125 × 90", match: ["125 × 90"],           w: 89,  len: 100, inner: "100 × 70",
-    pl: "25–35 kg · np. labrador, border collie",           fr: "25–35 kg · ex. labrador, border collie",
-    en: "25–35 kg · e.g. labrador, border collie",          de: "25–35 kg · z. B. Labrador, Border Collie" },
+    pl: "25–35 kg · np. owczarek belgijski, labrador, border collie",           fr: "25–35 kg · ex. berger belge, labrador, border collie",
+    en: "25–35 kg · e.g. Belgian shepherd, labrador, border collie",          de: "25–35 kg · z. B. Belgischer Schäferhund, Labrador, Border Collie" },
   { s: "140 × 100", match: ["140 × 100"],         w: 100, len: 120, inner: "120 × 80",
-    pl: "powyżej 35 kg · np. owczarek, golden, berneńczyk", fr: "plus de 35 kg · ex. berger, golden, bouvier bernois",
-    en: "over 35 kg · e.g. shepherd, golden retriever, Bernese", de: "über 35 kg · z. B. Schäferhund, Golden Retriever, Berner Sennenhund" }
+    pl: "powyżej 35 kg · np. doberman, owczarek, golden, berneńczyk", fr: "plus de 35 kg · ex. dobermann, berger, golden, bouvier bernois",
+    en: "over 35 kg · e.g. Dobermann, shepherd, golden retriever, Bernese", de: "über 35 kg · z. B. Dobermann, Schäferhund, Golden Retriever, Berner Sennenhund" }
 ];
 const modelsFor = (s, lang) => PRODUCTS.filter((p) => p.sizes.some((z) => s.match.includes(z))).map((p) => p[lang].name);
 
@@ -1627,6 +1683,7 @@ function render(lang) {
   $("#faqlist").innerHTML  = FAQ.map((f) => tplFaq(f, lang)).join("");
 
   $$(".lang [data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $(".lang__current").textContent = lang.toUpperCase();
   updateCalc();
   revealObserve();
   if (state.pd) renderDetail();
@@ -1676,11 +1733,30 @@ document.addEventListener("click", (e) => {
 });
 matchMedia("(min-width: 901px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
-$(".lang").addEventListener("click", (e) => {
+const langBox = $("#lang"), langToggle = $("#lang-toggle");
+const setLangMenu = (open) => {
+  langBox.classList.toggle("is-open", open);
+  langToggle.setAttribute("aria-expanded", String(open));
+};
+langToggle.addEventListener("click", () => setLangMenu(!langBox.classList.contains("is-open")));
+$(".lang__menu").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-lang]");
   if (!btn) return;
   store.set("tq-lang-choice", btn.dataset.lang);
   if (btn.dataset.lang !== state.lang) render(btn.dataset.lang);
+  setLangMenu(false);
+  langToggle.focus({ preventScroll: true });
+});
+$(".lang__menu").addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const items = $$(".lang__menu [data-lang]");
+  const i = items.indexOf(document.activeElement);
+  items[(i + (e.key === "ArrowRight" ? 1 : -1) + items.length) % items.length].focus();
+  e.preventDefault();
+});
+document.addEventListener("click", (e) => { if (!langBox.contains(e.target)) setLangMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && langBox.classList.contains("is-open")) { setLangMenu(false); langToggle.focus(); }
 });
 
 const calcLen = $("#calc-len"), calcStyle = $("#calc-style"), calcOut = $("#calc-out");
